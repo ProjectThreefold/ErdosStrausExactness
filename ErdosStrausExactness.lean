@@ -87,7 +87,7 @@ theorem exact_three (N : ℕ) (h3 : ¬ 3 ∣ N) :
   constructor
   · intro hP
     by_contra hno
-    push_neg at hno
+    push Not at hno
     refine not_passes_of_residues 3 N (fun x => x = 1) (by norm_num) ?_ ?_ ?_ hP
     · rintro a b (rfl : a = 1) (rfl : b = 1)
       norm_num
@@ -108,7 +108,7 @@ theorem exact_seven (N : ℕ) (h7 : ¬ 7 ∣ N) (h2 : 2 ∣ N) :
   constructor
   · intro hP
     by_contra hno
-    push_neg at hno
+    push Not at hno
     refine not_passes_of_residues 7 N (fun x => x = 1 ∨ x = 2 ∨ x = 4) (by norm_num)
       ?_ ?_ ?_ hP
     · rintro a b (rfl | rfl | rfl) (rfl | rfl | rfl) <;> norm_num
@@ -156,7 +156,7 @@ theorem passes_fifteen_of_red (N : ℕ) (h3 : ¬ 3 ∣ N) (h5 : ¬ 5 ∣ N) (h2 
   by_cases hother : ∃ q', q'.Prime ∧ q' ∣ N ∧ (q' % 15 = 7 ∨ q' % 15 = 13 ∨ q' % 15 = 14)
   · obtain ⟨q', hq', hq'N, h'⟩ := hother
     exact passes_fifteen_of_7_13_14 N h2 q' hq' hq'N h'
-  push_neg at hother
+  push Not at hother
   have h11 : q % 15 = 11 := by
     have := hother q hq hqN
     omega
@@ -180,7 +180,7 @@ theorem passes_fifteen_of_red (N : ℕ) (h3 : ¬ 3 ∣ N) (h5 : ¬ 5 ∣ N) (h2 
       exact dvd_mul_left m 2
     obtain ⟨r, hr, hrm, hr28⟩ : ∃ r, r.Prime ∧ r ∣ m ∧ (r % 15 = 2 ∨ r % 15 = 8) := by
       by_contra hno
-      push_neg at hno
+      push Not at hno
       have key : m % 15 = 1 ∨ m % 15 = 4 ∨ m % 15 = 11 ∨ m % 15 = 14 :=
         residue_of_prime_factors 15 (fun x => x = 1 ∨ x = 4 ∨ x = 11 ∨ x = 14) (by norm_num)
           (by rintro a b (rfl | rfl | rfl | rfl) (rfl | rfl | rfl | rfl) <;> norm_num)
@@ -198,12 +198,18 @@ theorem passes_fifteen_of_red (N : ℕ) (h3 : ¬ 3 ∣ N) (h5 : ¬ 5 ∣ N) (h2 
     have hr2 : r ≠ 2 := by
       rintro rfl
       exact hm_odd hrm
-    have hcop2r : Nat.Coprime 2 r := (Nat.coprime_primes Nat.prime_two hr).mpr (Ne.symm hr2)
     have hqr : q ≠ r := by omega
-    have hcopqr : Nat.Coprime q r := (Nat.coprime_primes hq hr).mpr hqr
+    have hnd2q : ¬ r ∣ 2 * q := by
+      intro h
+      rcases (Nat.Prime.dvd_mul hr).mp h with h' | h'
+      · have := Nat.le_of_dvd (by norm_num) h'
+        have := hr.two_le
+        omega
+      · exact hqr ((Nat.prime_dvd_prime_iff_eq hr hq).mp h').symm
+    have hcop2qr : Nat.Coprime (2 * q) r :=
+      ((Nat.Prime.coprime_iff_not_dvd hr).mpr hnd2q).symm
     have h2qN : 2 * q ∣ N := hcop2q.mul_dvd_of_dvd_of_dvd h2 hqN
-    have h2qrN : 2 * q * r ∣ N :=
-      (Nat.Coprime.mul hcop2r hcopqr).mul_dvd_of_dvd_of_dvd h2qN hrN
+    have h2qrN : 2 * q * r ∣ N := hcop2qr.mul_dvd_of_dvd_of_dvd h2qN hrN
     have hq' : Nat.ModEq 15 q 11 := by
       unfold Nat.ModEq
       omega
@@ -234,7 +240,7 @@ theorem exact_fifteen (N : ℕ) (h3 : ¬ 3 ∣ N) (h5 : ¬ 5 ∣ N) (h2 : 2 ∣ 
   constructor
   · intro hP
     by_contra hno
-    push_neg at hno
+    push Not at hno
     refine not_passes_of_residues 15 N (fun x => x = 1 ∨ x = 2 ∨ x = 4 ∨ x = 8) (by norm_num)
       ?_ ?_ ?_ hP
     · rintro a b (rfl | rfl | rfl | rfl) (rfl | rfl | rfl | rfl) <;> norm_num
