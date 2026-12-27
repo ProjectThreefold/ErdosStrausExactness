@@ -19,3 +19,4 @@ jobs:
       - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
         with:
           build: true
+          use-github-cache: false
