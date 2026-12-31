@@ -14,4 +14,28 @@ single-divisor form of the test; his Proposition 6.8 treats the shift-15 denomin
 `(p + 15)/4` for a subfamily of primes. This repository machine-checks all six cases for every
 `n` in Mordell's classes.
 
+## Only 3, 7 and 15 (`OnlyExactShifts.lean`)
+
+No other shift has this property. For every `e ≡ 3 (mod 4)` other than 3, 7 and 15 there is `n`
+in Mordell's classes whose tested number, `(n + e)/4` or `(e n + 1)/4`, has a prime factor `q`
+with Jacobi symbol `J(q | e) = -1` and still fails the test (`typeII_not_exact`,
+`typeI_not_exact`). Together with the main file this gives `typeII_exact_iff` and
+`typeI_exact_iff`: the Jacobi rule decides the test for every `n` in Mordell's classes exactly
+when `e` is 3, 7 or 15.
+
+Method. Type II: `(n + e)/4 = s Q R` with `s ∈ {1, 4, 9, 36}` and primes `Q, R ≡ -16 (mod e)` in
+classes modulo `840 e` read from a table. Type I: `(e n + 1)/4 = s Q R` with `s ∈ {1, 2, 3, 6}`, a
+prime `Q ≡ -4 (mod e)` and a prime `R` with `4 s Q R ≡ e c + 1 (mod 840 e)` for a class `c` of
+Mordell's. The primes come from Mathlib's Dirichlet theorem. Every divisor pair of `s Q R` gives a
+sum congruent modulo `e` to one of finitely many nonzero integers (at most 9217 in Type II, 2305
+in Type I), so the test fails unless `e` divides one of them. Kernel evaluation (`decide +kernel`)
+shows that this happens only for 11 shifts in Type II and 10 in Type I, and each of these has an
+explicit witness.
+
+Related work. pasky/erdos-straus, `Z57_BFII.md`, Proposition 3.1, proves that only finitely
+many Type II witness moduli `f = 4acd - 1` are "complete" (the divisors of `(f + 1)/4` cover every
+class of `p mod f` with Jacobi symbol `-1`) and finds that 3, 7 and 15 are the only ones below
+4000. The same three numbers appear, but the witness modulus is a different object from the
+shift `e`, and neither statement implies the other.
+
 Author: Leon DeNardo (Project Threefold). Built with Lean `v4.37.1` and Mathlib `v4.37.1`.
