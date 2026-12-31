@@ -73,7 +73,7 @@ theorem dvd_mul_prime_cases {u v M Q : ℕ} (hQ : Q.Prime) (h : u * v ∣ M * Q)
 
 /-- The nine sums that a divisor pair of `s * Q * R` can produce, for `d₁ d₂ ∣ s`. -/
 def NineSums (e s Q R : ℕ) : Prop :=
-  ∀ d1 ≤ s, ∀ d2 ≤ s, d1 * d2 ∣ s →
+  ∀ d1 < s + 1, ∀ d2 < s + 1, d1 * d2 ∣ s →
     ¬ e ∣ d1 + d2 ∧ ¬ e ∣ Q * d1 + d2 ∧ ¬ e ∣ d1 + Q * d2 ∧ ¬ e ∣ R * d1 + d2 ∧
       ¬ e ∣ d1 + R * d2 ∧ ¬ e ∣ R * (Q * d1) + d2 ∧ ¬ e ∣ d1 + R * (Q * d2) ∧
       ¬ e ∣ Q * d1 + R * d2 ∧ ¬ e ∣ R * d1 + Q * d2
@@ -83,9 +83,9 @@ sums. -/
 theorem not_passes_of_nineSums {e s Q R : ℕ} (hs : 0 < s) (hQ : Q.Prime) (hR : R.Prime)
     (h : NineSums e s Q R) : ¬ Passes e (s * Q * R) := by
   rintro ⟨u, v, -, -, huv, he⟩
-  have key : ∀ a b : ℕ, a * b ∣ s → a ≤ s ∧ b ≤ s := fun a b hab =>
-    ⟨Nat.le_of_dvd hs (dvd_trans (dvd_mul_right a b) hab),
-      Nat.le_of_dvd hs (dvd_trans (dvd_mul_left b a) hab)⟩
+  have key : ∀ a b : ℕ, a * b ∣ s → a < s + 1 ∧ b < s + 1 := fun a b hab =>
+    ⟨Nat.lt_succ_of_le (Nat.le_of_dvd hs (dvd_trans (dvd_mul_right a b) hab)),
+      Nat.lt_succ_of_le (Nat.le_of_dvd hs (dvd_trans (dvd_mul_left b a) hab))⟩
   rcases dvd_mul_prime_cases hR huv with h1 | ⟨u1, rfl, h1⟩ | ⟨v1, rfl, h1⟩
   · rcases dvd_mul_prime_cases hQ h1 with h2 | ⟨u2, rfl, h2⟩ | ⟨v2, rfl, h2⟩
     · exact (h u (key _ _ h2).1 v (key _ _ h2).2 h2).1 he
@@ -191,7 +191,7 @@ def kII2 (r : ℕ) : ℕ := (tabII.getD (r / 4) (0, 0)).2
 def XII (r : ℕ) : ℤ :=
   4 * (sII r : ℤ) * ((r : ℤ) * kII1 r - 16) * ((r : ℤ) * kII2 r - 16) - r
 
-theorem tabII_spec : ∀ r < 840, r % 4 = 3 →
+theorem tabII_spec : ∀ r : ℕ, r < 840 → r % 4 = 3 →
     Int.gcd ((r : ℤ) * kII1 r - 16) 840 = 1 ∧ Int.gcd ((r : ℤ) * kII2 r - 16) 840 = 1 ∧
       (XII r % 840 = 1 ∨ XII r % 840 = 121 ∨ XII r % 840 = 169 ∨ XII r % 840 = 289 ∨
         XII r % 840 = 361 ∨ XII r % 840 = 529) := by
@@ -225,14 +225,14 @@ theorem patII_mem (s : ℕ) (hs : s = 1 ∨ s = 4 ∨ s = 9 ∨ s = 36) (d1 d2 :
   have h1 : d1 ≤ s := Nat.le_of_dvd hs0 (dvd_trans (dvd_mul_right d1 d2) hd)
   have h2 : d2 ≤ s := Nat.le_of_dvd hs0 (dvd_trans (dvd_mul_left d2 d1) hd)
   rcases hs with rfl | rfl | rfl | rfl
-  · exact (by decide +kernel : ∀ a ≤ 1, ∀ b ≤ 1, a * b ∣ 1 → ∀ x ∈ patII a b,
-      x.natAbs ∈ LII 1) d1 h1 d2 h2 hd
-  · exact (by decide +kernel : ∀ a ≤ 4, ∀ b ≤ 4, a * b ∣ 4 → ∀ x ∈ patII a b,
-      x.natAbs ∈ LII 4) d1 h1 d2 h2 hd
-  · exact (by decide +kernel : ∀ a ≤ 9, ∀ b ≤ 9, a * b ∣ 9 → ∀ x ∈ patII a b,
-      x.natAbs ∈ LII 9) d1 h1 d2 h2 hd
-  · exact (by decide +kernel : ∀ a ≤ 36, ∀ b ≤ 36, a * b ∣ 36 → ∀ x ∈ patII a b,
-      x.natAbs ∈ LII 36) d1 h1 d2 h2 hd
+  · exact (by decide +kernel : ∀ a < 2, ∀ b < 2, a * b ∣ 1 → ∀ x ∈ patII a b,
+      x.natAbs ∈ LII 1) d1 (by omega) d2 (by omega) hd
+  · exact (by decide +kernel : ∀ a < 5, ∀ b < 5, a * b ∣ 4 → ∀ x ∈ patII a b,
+      x.natAbs ∈ LII 4) d1 (by omega) d2 (by omega) hd
+  · exact (by decide +kernel : ∀ a < 10, ∀ b < 10, a * b ∣ 9 → ∀ x ∈ patII a b,
+      x.natAbs ∈ LII 9) d1 (by omega) d2 (by omega) hd
+  · exact (by decide +kernel : ∀ a < 37, ∀ b < 37, a * b ∣ 36 → ∀ x ∈ patII a b,
+      x.natAbs ∈ LII 36) d1 (by omega) d2 (by omega) hd
 
 theorem LII_bound (s : ℕ) (hs : s = 1 ∨ s = 4 ∨ s = 9 ∨ s = 36) :
     ∀ x ∈ LII s, 0 < x ∧ x < 9218 := by
@@ -367,11 +367,9 @@ theorem typeII_construction (e : ℕ) (he : e % 4 = 3) (he11 : 11 ≤ e) (hgood 
       hz (d1 + R * d2) ((d1 : ℤ) - 16 * d2) (by simp [patII])
         (by push_cast <;> linear_combination (d2 : ZMod e) * hRe),
       hz (R * (Q * d1) + d2) (256 * (d1 : ℤ) + d2) (by simp [patII])
-        (by push_cast <;> linear_combination
-          (Q : ZMod e) * (d1 : ZMod e) * hRe - 16 * (d1 : ZMod e) * hQe),
+        (by push_cast <;> linear_combination (Q : ZMod e) * (d1 : ZMod e) * hRe - 16 * (d1 : ZMod e) * hQe),
       hz (d1 + R * (Q * d2)) ((d1 : ℤ) + 256 * d2) (by simp [patII])
-        (by push_cast <;> linear_combination
-          (Q : ZMod e) * (d2 : ZMod e) * hRe - 16 * (d2 : ZMod e) * hQe),
+        (by push_cast <;> linear_combination (Q : ZMod e) * (d2 : ZMod e) * hRe - 16 * (d2 : ZMod e) * hQe),
       hz (Q * d1 + R * d2) (-16 * (d1 : ℤ) - 16 * d2) (by simp [patII])
         (by push_cast <;> linear_combination (d1 : ZMod e) * hQe + (d2 : ZMod e) * hRe),
       hz (R * d1 + Q * d2) (-16 * (d1 : ℤ) - 16 * d2) (by simp [patII])
@@ -535,14 +533,14 @@ theorem patI_mem (s : ℕ) (hs : s = 1 ∨ s = 2 ∨ s = 3 ∨ s = 6) (d1 d2 : �
   have h1 : d1 ≤ s := Nat.le_of_dvd hs0 (dvd_trans (dvd_mul_right d1 d2) hd)
   have h2 : d2 ≤ s := Nat.le_of_dvd hs0 (dvd_trans (dvd_mul_left d2 d1) hd)
   rcases hs with rfl | rfl | rfl | rfl
-  · exact (by decide +kernel : ∀ a ≤ 1, ∀ b ≤ 1, a * b ∣ 1 → ∀ x ∈ patI 1 a b,
-      x.natAbs ∈ LI 1) d1 h1 d2 h2 hd
-  · exact (by decide +kernel : ∀ a ≤ 2, ∀ b ≤ 2, a * b ∣ 2 → ∀ x ∈ patI 2 a b,
-      x.natAbs ∈ LI 2) d1 h1 d2 h2 hd
-  · exact (by decide +kernel : ∀ a ≤ 3, ∀ b ≤ 3, a * b ∣ 3 → ∀ x ∈ patI 3 a b,
-      x.natAbs ∈ LI 3) d1 h1 d2 h2 hd
-  · exact (by decide +kernel : ∀ a ≤ 6, ∀ b ≤ 6, a * b ∣ 6 → ∀ x ∈ patI 6 a b,
-      x.natAbs ∈ LI 6) d1 h1 d2 h2 hd
+  · exact (by decide +kernel : ∀ a < 2, ∀ b < 2, a * b ∣ 1 → ∀ x ∈ patI 1 a b,
+      x.natAbs ∈ LI 1) d1 (by omega) d2 (by omega) hd
+  · exact (by decide +kernel : ∀ a < 3, ∀ b < 3, a * b ∣ 2 → ∀ x ∈ patI 2 a b,
+      x.natAbs ∈ LI 2) d1 (by omega) d2 (by omega) hd
+  · exact (by decide +kernel : ∀ a < 4, ∀ b < 4, a * b ∣ 3 → ∀ x ∈ patI 3 a b,
+      x.natAbs ∈ LI 3) d1 (by omega) d2 (by omega) hd
+  · exact (by decide +kernel : ∀ a < 7, ∀ b < 7, a * b ∣ 6 → ∀ x ∈ patI 6 a b,
+      x.natAbs ∈ LI 6) d1 (by omega) d2 (by omega) hd
 
 theorem LI_bound (s : ℕ) (hs : s = 1 ∨ s = 2 ∨ s = 3 ∨ s = 6) :
     ∀ x ∈ LI s, 0 < x ∧ x < 2306 := by
@@ -721,17 +719,13 @@ theorem typeI_construction (e : ℕ) (he : e % 4 = 3) (he11 : 11 ≤ e) (hgood :
       hz (d1 + R * d2) (16 * (s : ℤ) * d1 - d2) (by simp [patI])
         (by push_cast <;> linear_combination (d2 : ZMod e) * hRe),
       hz (R * (Q * d1) + d2) (4 * (d1 : ℤ) + 16 * s * d2) (by simp [patI])
-        (by push_cast <;> linear_combination
-          (Q : ZMod e) * (d1 : ZMod e) * hRe - (d1 : ZMod e) * hQe),
+        (by push_cast <;> linear_combination (Q : ZMod e) * (d1 : ZMod e) * hRe - (d1 : ZMod e) * hQe),
       hz (d1 + R * (Q * d2)) (16 * (s : ℤ) * d1 + 4 * d2) (by simp [patI])
-        (by push_cast <;> linear_combination
-          (Q : ZMod e) * (d2 : ZMod e) * hRe - (d2 : ZMod e) * hQe),
+        (by push_cast <;> linear_combination (Q : ZMod e) * (d2 : ZMod e) * hRe - (d2 : ZMod e) * hQe),
       hz (Q * d1 + R * d2) (-64 * (s : ℤ) * d1 - d2) (by simp [patI])
-        (by push_cast <;> linear_combination
-          16 * (s : ZMod e) * (d1 : ZMod e) * hQe + (d2 : ZMod e) * hRe),
+        (by push_cast <;> linear_combination 16 * (s : ZMod e) * (d1 : ZMod e) * hQe + (d2 : ZMod e) * hRe),
       hz (R * d1 + Q * d2) (-(d1 : ℤ) - 64 * s * d2) (by simp [patI])
-        (by push_cast <;> linear_combination
-          (d1 : ZMod e) * hRe + 16 * (s : ZMod e) * (d2 : ZMod e) * hQe)⟩
+        (by push_cast <;> linear_combination (d1 : ZMod e) * hRe + 16 * (s : ZMod e) * (d2 : ZMod e) * hQe)⟩
   refine ⟨c + 840 * j, hMn, ⟨Q, hQp, ?_, hJQ⟩, ?_⟩
   · rw [hdiv]
     exact dvd_mul_of_dvd_left (dvd_mul_left Q s) R
