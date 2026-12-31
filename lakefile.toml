@@ -1,6 +1,6 @@
 name = "ErdosStrausExactness"
 version = "0.1.0"
-defaultTargets = ["ErdosStrausExactness", "OnlyExactShifts"]
+defaultTargets = ["ErdosStrausExactness", "OnlyExactShifts", "CompleteModuli"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,6 @@ name = "ErdosStrausExactness"
 
 [[lean_lib]]
 name = "OnlyExactShifts"
+
+[[lean_lib]]
+name = "CompleteModuli"
