@@ -144,6 +144,43 @@ theorem allBelow_spec (f : ℕ → Bool) (n : ℕ) (h : allBelow f n = true) :
       exact h.1
     · exact ih h.2 i (by omega)
 
+/-- `NineSums` as a Boolean, for checking explicit witnesses by evaluation. -/
+def nineB (e s Q R : ℕ) : Bool :=
+  allBelow (fun d1 => allBelow (fun d2 => decide (s % (d1 * d2) = 0 →
+    (d1 + d2) % e ≠ 0 ∧ (Q * d1 + d2) % e ≠ 0 ∧ (d1 + Q * d2) % e ≠ 0 ∧
+      (R * d1 + d2) % e ≠ 0 ∧ (d1 + R * d2) % e ≠ 0 ∧ (R * (Q * d1) + d2) % e ≠ 0 ∧
+      (d1 + R * (Q * d2)) % e ≠ 0 ∧ (Q * d1 + R * d2) % e ≠ 0 ∧
+      (R * d1 + Q * d2) % e ≠ 0)) (s + 1)) (s + 1)
+
+theorem nineSums_of_nineB {e s Q R : ℕ} (h : nineB e s Q R = true) : NineSums e s Q R := by
+  unfold nineB at h
+  unfold NineSums
+  intro d1 hd1 d2 hd2 hd
+  obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8, a9⟩ :=
+    of_decide_eq_true (allBelow_spec _ _ (allBelow_spec _ _ h d1 hd1) d2 hd2)
+      (Nat.mod_eq_zero_of_dvd hd)
+  exact ⟨fun h' => a1 (Nat.mod_eq_zero_of_dvd h'), fun h' => a2 (Nat.mod_eq_zero_of_dvd h'),
+    fun h' => a3 (Nat.mod_eq_zero_of_dvd h'), fun h' => a4 (Nat.mod_eq_zero_of_dvd h'),
+    fun h' => a5 (Nat.mod_eq_zero_of_dvd h'), fun h' => a6 (Nat.mod_eq_zero_of_dvd h'),
+    fun h' => a7 (Nat.mod_eq_zero_of_dvd h'), fun h' => a8 (Nat.mod_eq_zero_of_dvd h'),
+    fun h' => a9 (Nat.mod_eq_zero_of_dvd h')⟩
+
+/-- A Boolean check that the absolute values of `pat d₁ d₂` lie in `L` for every divisor pair
+`(d₁, d₂)` of `s`. -/
+def memB (s : ℕ) (pat : ℕ → ℕ → List ℤ) (L : List ℕ) : Bool :=
+  allBelow (fun a => allBelow (fun b => decide (s % (a * b) = 0 →
+    ∀ x ∈ pat a b, x.natAbs ∈ L)) (s + 1)) (s + 1)
+
+theorem memB_spec {s : ℕ} {pat : ℕ → ℕ → List ℤ} {L : List ℕ} (h : memB s pat L = true)
+    (hs : 0 < s) (d1 d2 : ℕ) (hd : d1 * d2 ∣ s) : ∀ x ∈ pat d1 d2, x.natAbs ∈ L := by
+  unfold memB at h
+  have h1 : d1 < s + 1 :=
+    Nat.lt_succ_of_le (Nat.le_of_dvd hs (dvd_trans (dvd_mul_right d1 d2) hd))
+  have h2 : d2 < s + 1 :=
+    Nat.lt_succ_of_le (Nat.le_of_dvd hs (dvd_trans (dvd_mul_left d2 d1) hd))
+  exact of_decide_eq_true (allBelow_spec _ _ (allBelow_spec _ _ h d1 h1) d2 h2)
+    (Nat.mod_eq_zero_of_dvd hd)
+
 /-! ## Type II -/
 
 /-- The fixed factor of `(n + e)/4` in the Type II construction. -/
@@ -222,17 +259,8 @@ def LII (s : ℕ) : List ℕ :=
 theorem patII_mem (s : ℕ) (hs : s = 1 ∨ s = 4 ∨ s = 9 ∨ s = 36) (d1 d2 : ℕ)
     (hd : d1 * d2 ∣ s) : ∀ x ∈ patII d1 d2, x.natAbs ∈ LII s := by
   have hs0 : 0 < s := by omega
-  have h1 : d1 ≤ s := Nat.le_of_dvd hs0 (dvd_trans (dvd_mul_right d1 d2) hd)
-  have h2 : d2 ≤ s := Nat.le_of_dvd hs0 (dvd_trans (dvd_mul_left d2 d1) hd)
-  rcases hs with rfl | rfl | rfl | rfl
-  · exact (by decide +kernel : ∀ a < 2, ∀ b < 2, a * b ∣ 1 → ∀ x ∈ patII a b,
-      x.natAbs ∈ LII 1) d1 (by omega) d2 (by omega) hd
-  · exact (by decide +kernel : ∀ a < 5, ∀ b < 5, a * b ∣ 4 → ∀ x ∈ patII a b,
-      x.natAbs ∈ LII 4) d1 (by omega) d2 (by omega) hd
-  · exact (by decide +kernel : ∀ a < 10, ∀ b < 10, a * b ∣ 9 → ∀ x ∈ patII a b,
-      x.natAbs ∈ LII 9) d1 (by omega) d2 (by omega) hd
-  · exact (by decide +kernel : ∀ a < 37, ∀ b < 37, a * b ∣ 36 → ∀ x ∈ patII a b,
-      x.natAbs ∈ LII 36) d1 (by omega) d2 (by omega) hd
+  rcases hs with rfl | rfl | rfl | rfl <;>
+    exact memB_spec (pat := patII) (by decide +kernel) hs0 d1 d2 hd
 
 theorem LII_bound (s : ℕ) (hs : s = 1 ∨ s = 4 ∨ s = 9 ∨ s = 36) :
     ∀ x ∈ LII s, 0 < x ∧ x < 9218 := by
@@ -400,67 +428,67 @@ theorem typeII_e11 :
     ∃ n, MordellClass n ∧ JacobiRule 11 ((n + 11) / 4) ∧ ¬ Passes 11 ((n + 11) / 4) :=
   witnessII (n := 2641) (s := 3) (Q := 13) (R := 17) (q := 13)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inl rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inl rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 theorem typeII_e23 :
     ∃ n, MordellClass n ∧ JacobiRule 23 ((n + 23) / 4) ∧ ¬ Passes 23 ((n + 23) / 4) :=
   witnessII (n := 93601) (s := 6) (Q := 47) (R := 83) (q := 83)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inr rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inr rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 theorem typeII_e31 :
     ∃ n, MordellClass n ∧ JacobiRule 31 ((n + 31) / 4) ∧ ¬ Passes 31 ((n + 31) / 4) :=
   witnessII (n := 2041) (s := 2) (Q := 7) (R := 37) (q := 37)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inr rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inr rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 theorem typeII_e47 :
     ∃ n, MordellClass n ∧ JacobiRule 47 ((n + 47) / 4) ∧ ¬ Passes 47 ((n + 47) / 4) :=
   witnessII (n := 5881) (s := 6) (Q := 13) (R := 19) (q := 13)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inl rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inl rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 theorem typeII_e63 :
     ∃ n, MordellClass n ∧ JacobiRule 63 ((n + 63) / 4) ∧ ¬ Passes 63 ((n + 63) / 4) :=
   witnessII (n := 2521) (s := 2) (Q := 17) (R := 19) (q := 17)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inl rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inl rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 theorem typeII_e71 :
     ∃ n, MordellClass n ∧ JacobiRule 71 ((n + 71) / 4) ∧ ¬ Passes 71 ((n + 71) / 4) :=
   witnessII (n := 1969) (s := 6) (Q := 5) (R := 17) (q := 17)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inr rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inr rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 theorem typeII_e95 :
     ∃ n, MordellClass n ∧ JacobiRule 95 ((n + 95) / 4) ∧ ¬ Passes 95 ((n + 95) / 4) :=
   witnessII (n := 13129) (s := 6) (Q := 19) (R := 29) (q := 29)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inr rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inr rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 theorem typeII_e143 :
     ∃ n, MordellClass n ∧ JacobiRule 143 ((n + 143) / 4) ∧ ¬ Passes 143 ((n + 143) / 4) :=
   witnessII (n := 4729) (s := 6) (Q := 7) (R := 29) (q := 29)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inr rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inr rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 theorem typeII_e191 :
     ∃ n, MordellClass n ∧ JacobiRule 191 ((n + 191) / 4) ∧ ¬ Passes 191 ((n + 191) / 4) :=
   witnessII (n := 1129) (s := 6) (Q := 5) (R := 11) (q := 11)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inr rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inr rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 theorem typeII_e287 :
     ∃ n, MordellClass n ∧ JacobiRule 287 ((n + 287) / 4) ∧ ¬ Passes 287 ((n + 287) / 4) :=
   witnessII (n := 4201) (s := 6) (Q := 11) (R := 17) (q := 11)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inl rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inl rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 theorem typeII_e575 :
     ∃ n, MordellClass n ∧ JacobiRule 575 ((n + 575) / 4) ∧ ¬ Passes 575 ((n + 575) / 4) :=
   witnessII (n := 4729) (s := 6) (Q := 13) (R := 17) (q := 17)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inr rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inr rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 /-- **Type II.** For every shift `e ≡ 3 (mod 4)` other than `3, 7, 15` there is `n` in Mordell's
 classes such that `(n + e)/4` has a prime factor `q` with `J(q | e) = -1` and fails the test. -/
@@ -530,17 +558,11 @@ def LI (s : ℕ) : List ℕ :=
 theorem patI_mem (s : ℕ) (hs : s = 1 ∨ s = 2 ∨ s = 3 ∨ s = 6) (d1 d2 : ℕ)
     (hd : d1 * d2 ∣ s) : ∀ x ∈ patI s d1 d2, x.natAbs ∈ LI s := by
   have hs0 : 0 < s := by omega
-  have h1 : d1 ≤ s := Nat.le_of_dvd hs0 (dvd_trans (dvd_mul_right d1 d2) hd)
-  have h2 : d2 ≤ s := Nat.le_of_dvd hs0 (dvd_trans (dvd_mul_left d2 d1) hd)
   rcases hs with rfl | rfl | rfl | rfl
-  · exact (by decide +kernel : ∀ a < 2, ∀ b < 2, a * b ∣ 1 → ∀ x ∈ patI 1 a b,
-      x.natAbs ∈ LI 1) d1 (by omega) d2 (by omega) hd
-  · exact (by decide +kernel : ∀ a < 3, ∀ b < 3, a * b ∣ 2 → ∀ x ∈ patI 2 a b,
-      x.natAbs ∈ LI 2) d1 (by omega) d2 (by omega) hd
-  · exact (by decide +kernel : ∀ a < 4, ∀ b < 4, a * b ∣ 3 → ∀ x ∈ patI 3 a b,
-      x.natAbs ∈ LI 3) d1 (by omega) d2 (by omega) hd
-  · exact (by decide +kernel : ∀ a < 7, ∀ b < 7, a * b ∣ 6 → ∀ x ∈ patI 6 a b,
-      x.natAbs ∈ LI 6) d1 (by omega) d2 (by omega) hd
+  · exact memB_spec (pat := patI 1) (by decide +kernel) hs0 d1 d2 hd
+  · exact memB_spec (pat := patI 2) (by decide +kernel) hs0 d1 d2 hd
+  · exact memB_spec (pat := patI 3) (by decide +kernel) hs0 d1 d2 hd
+  · exact memB_spec (pat := patI 6) (by decide +kernel) hs0 d1 d2 hd
 
 theorem LI_bound (s : ℕ) (hs : s = 1 ∨ s = 2 ∨ s = 3 ∨ s = 6) :
     ∀ x ∈ LI s, 0 < x ∧ x < 2306 := by
@@ -752,65 +774,65 @@ theorem typeI_e11 :
     ∃ n, MordellClass n ∧ JacobiRule 11 ((11 * n + 1) / 4) ∧ ¬ Passes 11 ((11 * n + 1) / 4) :=
   witnessI (n := 1801) (s := 3) (Q := 13) (R := 127) (q := 13)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inl rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inl rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 theorem typeI_e23 :
     ∃ n, MordellClass n ∧ JacobiRule 23 ((23 * n + 1) / 4) ∧ ¬ Passes 23 ((23 * n + 1) / 4) :=
   witnessI (n := 8401) (s := 6) (Q := 83) (R := 97) (q := 83)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inl rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inl rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 theorem typeI_e31 :
     ∃ n, MordellClass n ∧ JacobiRule 31 ((31 * n + 1) / 4) ∧ ¬ Passes 31 ((31 * n + 1) / 4) :=
   witnessI (n := 1201) (s := 4) (Q := 13) (R := 179) (q := 13)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inl rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inl rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 theorem typeI_e47 :
     ∃ n, MordellClass n ∧ JacobiRule 47 ((47 * n + 1) / 4) ∧ ¬ Passes 47 ((47 * n + 1) / 4) :=
   witnessI (n := 1129) (s := 18) (Q := 11) (R := 67) (q := 11)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inl rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inl rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 theorem typeI_e63 :
     ∃ n, MordellClass n ∧ JacobiRule 63 ((63 * n + 1) / 4) ∧ ¬ Passes 63 ((63 * n + 1) / 4) :=
   witnessI (n := 1129) (s := 2) (Q := 17) (R := 523) (q := 17)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inl rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inl rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 theorem typeI_e95 :
     ∃ n, MordellClass n ∧ JacobiRule 95 ((95 * n + 1) / 4) ∧ ¬ Passes 95 ((95 * n + 1) / 4) :=
   witnessI (n := 1129) (s := 6) (Q := 41) (R := 109) (q := 41)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inl rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inl rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 theorem typeI_e143 :
     ∃ n, MordellClass n ∧ JacobiRule 143 ((143 * n + 1) / 4) ∧
       ¬ Passes 143 ((143 * n + 1) / 4) :=
   witnessI (n := 3049) (s := 6) (Q := 37) (R := 491) (q := 37)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inl rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inl rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 theorem typeI_e191 :
     ∃ n, MordellClass n ∧ JacobiRule 191 ((191 * n + 1) / 4) ∧
       ¬ Passes 191 ((191 * n + 1) / 4) :=
   witnessI (n := 1801) (s := 6) (Q := 11) (R := 1303) (q := 11)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inl rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inl rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 theorem typeI_e287 :
     ∃ n, MordellClass n ∧ JacobiRule 287 ((287 * n + 1) / 4) ∧
       ¬ Passes 287 ((287 * n + 1) / 4) :=
   witnessI (n := 1969) (s := 12) (Q := 61) (R := 193) (q := 61)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inl rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inl rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 theorem typeI_e575 :
     ∃ n, MordellClass n ∧ JacobiRule 575 ((575 * n + 1) / 4) ∧
       ¬ Passes 575 ((575 * n + 1) / 4) :=
   witnessI (n := 1129) (s := 6) (Q := 11) (R := 2459) (q := 11)
     (by unfold MordellClass; decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (Or.inl rfl) (by norm_num) (by unfold NineSums; decide +kernel)
+    (Or.inl rfl) (by norm_num) (nineSums_of_nineB (by decide +kernel))
 
 /-- **Type I.** For every shift `e ≡ 3 (mod 4)` other than `3, 7, 15` there is `n` in Mordell's
 classes such that `(e n + 1)/4` has a prime factor `q` with `J(q | e) = -1` and fails the test. -/
