@@ -1,7 +1,7 @@
 name = "ErdosStrausExactness"
 version = "0.1.0"
 defaultTargets = ["ErdosStrausExactness", "OnlyExactShifts", "CompleteModuli", "ExactByClass", "JacobiNecessary",
-  "DivisorPairs", "ExactByCofactor"]
+  "DivisorPairs", "ExactByCofactor", "ClassWitnesses", "ClassConstructionI", "ClassByClassI"]
 
 [[require]]
 name = "mathlib"
@@ -28,3 +28,12 @@ name = "DivisorPairs"
 
 [[lean_lib]]
 name = "ExactByCofactor"
+
+[[lean_lib]]
+name = "ClassWitnesses"
+
+[[lean_lib]]
+name = "ClassConstructionI"
+
+[[lean_lib]]
+name = "ClassByClassI"
