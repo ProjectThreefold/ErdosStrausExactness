@@ -6,32 +6,78 @@ classes modulo 840 and for `e = 3, 7, 15`, each of the numbers `(n + e)/4` (Type
 `e | u + v`) exactly when it has a prime factor in the residue classes modulo `e` on which the
 Jacobi symbol is `-1`: `2 (mod 3)`; `3, 5, 6 (mod 7)`; `7, 11, 13, 14 (mod 15)`.
 
-Prior work. The Type II cases `e = 3, 7` are Theorem 2.9(b) of B. Dahan, arXiv:2611.08717.
-The Type I cases `e = 7, 15` are Theorem 3.9 of T. Newton, "Divisor-Ratio Arithmetic and
-Cross-Shift Constraints in the Erdős–Straus Problem", Zenodo (2026),
-doi:10.5281/zenodo.23760689, stated for hard-class primes `p = 24t + 1` and for the
-single-divisor form of the test; his Proposition 6.8 treats the shift-15 denominator
-`(p + 15)/4` for a subfamily of primes. A. Husain's Lean project
-[erdos-straus-lean](https://github.com/Adeel-19U/erdos-straus-lean) proves, in its own
-formulation (`optimality/Xi5/NonSqB.lean`, 13 December 2026), that at the residues 3, 7 and 15
-and their inverses, which correspond to these shifts and their Type I forms, every prime factor
-of the tested number in the classes above gives a solution by itself. This repository
-machine-checks both directions of all six cases for every `n` in Mordell's classes.
+Prior work. These statements were known before this repository, for hard primes and for the
+most part without a formal proof. The repository adds machine-checked proofs of both directions
+of all six cases, for every `n` in Mordell's classes. Sources marked "not read in full" were
+checked only at the statements cited.
+
+* Type II, `e = 3, 7`. The CENTL project
+  ([chasebryan/centl](https://github.com/chasebryan/centl), `research/erdos-straus/`, files
+  `FAB-HARD-FIRST-FILTERS.md`, `STRONG-ES-Q7-EXACT-FILTER.md` and `STRONG-ES-Q3-Q7-SIEVE.md`,
+  14–15 August 2026; not read in full) states both as exact filters for hard primes. They are
+  Theorem 2.9(b) of B. Dahan, arXiv:2611.08717 (not read in full). Lean proofs of the complete
+  description at the shift 7 for primes `p ≡ 1 (mod 4)` are in
+  [anaxia-research/ErdosProblem1](https://github.com/anaxia-research/ErdosProblem1),
+  `first-denominators/lean/FirstDenominators/M7.lean` (16 November 2026; not read in full), and
+  the shifts 3 and 7 are formalized in
+  [mathdiscoveries/erdos-straus-type-ii](https://github.com/mathdiscoveries/erdos-straus-type-ii)
+  (not read in full).
+* Type II, `e = 15`. Stated for hard primes, with a computational check, in §4 of A.
+  Casafranca's note ([AndyRCC/erdos-straus](https://github.com/AndyRCC/erdos-straus),
+  doi:10.5281/zenodo.24569380, 26 November 2026; not read in full), which also states the cases
+  `e = 3, 7`. CENTL's `K15-TWO-TARGET-FILTER.md` (15 August 2026) proves that the test fails
+  when every prime factor is `≡ 1, 2, 4, 8 (mod 15)`, and lists a second failing case with a
+  prime factor `≡ 11 (mod 15)`. By `typeII_fifteen` the test passes in that second case.
+* Type I, `e = 7, 15`. Theorem 3.9 of T. Newton, "Divisor-Ratio Arithmetic and Cross-Shift
+  Constraints in the Erdős–Straus Problem", Zenodo (2026), doi:10.5281/zenodo.23760689 (not
+  read in full), stated for hard-class primes `p = 24t + 1` and for the single-divisor form of
+  the test; his Proposition 6.8 treats the shift-15 denominator `(p + 15)/4` for a subfamily of
+  primes.
+* A. Husain's Lean project
+  [erdos-straus-lean](https://github.com/Adeel-19U/erdos-straus-lean) proves, in its own
+  formulation (`optimality/Xi5/NonSqB.lean`, 13 December 2026), that at the residues 3, 7 and 15
+  and their inverses, which correspond to these shifts and their Type I forms, every prime
+  factor of the tested number in the classes above gives a solution by itself.
+
+The Type I number here is `(e n + 1)/4`, as in Newton's and Husain's work. CENTL, Dahan,
+Casafranca and Anaxia describe Type I through a second target for the number `(n + e)/4`; those
+statements are not the Type I statements proved here.
 
 ## Only 3, 7 and 15 (`OnlyExactShifts.lean`)
 
-No other shift has this property. For every `e ≡ 3 (mod 4)` other than 3, 7 and 15 there is `n`
-in Mordell's classes whose tested number, `(n + e)/4` or `(e n + 1)/4`, has a prime factor `q`
-with Jacobi symbol `J(q | e) = -1` and still fails the test (`typeII_not_exact`,
+No other shift has this property on all six classes. For every `e ≡ 3 (mod 4)` other than 3, 7
+and 15 there is `n` in Mordell's classes whose tested number, `(n + e)/4` or `(e n + 1)/4`, has a
+prime factor `q` with Jacobi symbol `J(q | e) = -1` and still fails the test (`typeII_not_exact`,
 `typeI_not_exact`). Together with the main file this gives `typeII_exact_iff` and
 `typeI_exact_iff`: the Jacobi rule decides the test for every `n` in Mordell's classes exactly
 when `e` is 3, 7 or 15.
 
-The witnesses `n` need not be prime, so these theorems do not show that the rule fails at a
-prime for every other `e`. For each `e < 1000` other than 3, 7 and 15, a computation (not
-formalized) finds a prime `p ≤ 21169` in Mordell's classes whose tested number has such a prime
-factor and still fails the test, for each type. `data/es_prime_witnesses_nonexact_e11_to_999.csv`
-lists `e`, the type, `p`, the tested number and a prime factor `q` with `J(q | e) = -1`.
+Scope. These theorems are weaker than their short statement suggests in three ways.
+
+* Single classes. The theorems concern the six classes together. On a single class the rule
+  decides the test at some further shifts, because that class forces more divisors of the
+  tested number. For prime shifts up to 5000, CENTL's `QR-SATURATING-ROUTED-SEEDS.md` (August
+  2026; not read in full) finds 17 pairs of a class and a shift at which the divisor forced by
+  the class has this effect: the shifts 3 and 7, the shift 11 on the classes 169, 289 and 529,
+  the shift 19 on 121, and the shift 31 on 529. A computation here (not
+  formalized; `e < 400`, `n < 2.1·10⁶`, tested numbers prime to `e`) finds no failure of the
+  rule in exactly these cases and at `e = 15` for Type II, and for Type I at `e = 3, 7, 15` on
+  all classes, 11 on 169, 289, 529, 19 on 361, 31 on 169, 289, 529, 47 on 361, 529 and 59 on
+  121. So "only 3, 7 and 15" is a statement about all six classes at once.
+* Composite shifts. For composite `e` the Jacobi symbol is not the strongest condition of its
+  kind. The test can pass only if `-1` lies in the subgroup of the units modulo `e` generated by
+  the prime factors of the tested number (Dahan, arXiv:2608.24035, Proposition 4.9; not read in
+  full). Some of the formalized Type II witnesses at composite `e ≡ 3 (mod 8)` fail that
+  condition: at `e = 51` both primes of the witness are `≡ 1 (mod 17)`. At such `e` the formal
+  theorem does not show that the subgroup condition is insufficient. A computation (not
+  formalized) does, for each of the 747 shifts `11 ≤ e ≤ 2999`, `e ≠ 15`, and each type: a prime
+  `p ≤ 47881` in Mordell's classes has `-1` in that subgroup and still fails the test.
+* Primes. The witnesses `n` need not be prime, so these theorems do not show that the rule
+  fails at a prime for every other `e`. For each `e < 1000` other than 3, 7 and 15, a
+  computation (not formalized) finds a prime `p ≤ 21169` in Mordell's classes whose tested
+  number has such a prime factor and still fails the test, for each type.
+  `data/es_prime_witnesses_nonexact_e11_to_999.csv` lists `e`, the type, `p`, the tested number
+  and a prime factor `q` with `J(q | e) = -1`.
 
 Method. Type II: `(n + e)/4 = s Q R` with `s ∈ {1, 4, 9, 36}` and primes `Q, R ≡ -16 (mod e)` in
 classes modulo `840 e` read from a table. Type I: `(e n + 1)/4 = s Q R` with `s ∈ {1, 2, 3, 6}`, a
@@ -42,26 +88,40 @@ in Type I), so the test fails unless `e` divides one of them. Kernel evaluation 
 shows that this happens only for 11 shifts in Type II and 10 in Type I, and each of these has an
 explicit witness.
 
-Related work. pasky/erdos-straus, `Z57_BFII.md`, Proposition 3.1, proves that only finitely
-many Type II witness moduli `f = 4acd - 1` are "complete" (the divisors of `(f + 1)/4` cover every
-class of `p mod f` with Jacobi symbol `-1`) and finds that 3, 7 and 15 are the only ones below
-4000; the next section proves that there is no other. The witness modulus is a different object
-from the shift `e`, and neither statement implies the other. Husain's note `notes/nonsq-b.md` (Brief 68, 13 December 2026, on the
-`research-notes` branch of erdos-straus-lean) calls a residue "full" when every prime in its
-non-residue classes gives a solution by itself, and a bounded computation there (residues up to
-3000, primes below 6000) finds 1, 2, 4, 3, 7, 15 and their inverses to be the only full ones.
-Fullness concerns one prime factor at a time; the theorems here concern the whole test, at
-every `e`.
+Related work. That the rule fails beyond 3, 7 and 15 was observed before, at particular shifts
+and by computation. The theorems here give a witness for every `e ≡ 3 (mod 4)`, prime or
+composite, for both types, and they are machine-checked. They complete these observations and
+are not a new direction.
 
-Two further notes of Husain on the same branch anticipate the negative direction in part.
-`notes/half-sieve.md` (Brief 57) reports a computation over all hard primes up to `10⁸`: the
-conditions "every prime factor is a residue" and "no witness" coincide exactly at `e = 3, 7, 15`
-and differ at `e = 11` and `19`. `notes/es-zerosum.md` (Brief 113, Proposition 4) shows, for prime
-`e`, that a sequence of residues containing a non-residue can miss `-1` among its signed
-subproducts: at any length when `(e - 1)/2` is composite, and below length `(e - 1)/2` at safe
-primes. Those statements concern computed primes and abstract sequences. The theorems here give
-integers `n` in Mordell's classes for every `e ≡ 3 (mod 4)`, prime or composite, and for both
-types, and they are machine-checked.
+* CENTL (August 2026) gives exact descriptions of the Type II failures at the shifts 11 and 23
+  (`STRONG-ES-Q11-EXACT-FILTER.md`, `STRONG-ES-Q23-EXACT-FILTER.md`; not read in full) and
+  finite-state descriptions at the shifts up to 63. They include failures with a non-residue
+  prime factor.
+* Casafranca's note, §4: for the primes `c ≥ 23` with `c ≡ 7 (mod 8)` the analogue of the rule
+  fails, checked for `c ≤ 79` with prime counterexamples.
+* Husain's `notes/half-sieve.md` (Brief 57, on the `research-notes` branch of
+  erdos-straus-lean) reports a computation over all hard primes up to `10⁸`: the conditions
+  "every prime factor is a residue" and "no witness" coincide exactly at `e = 3, 7, 15` and
+  differ at `e = 11` and `19`. His `notes/es-zerosum.md` (Brief 113, Proposition 4) shows, for
+  prime `e`, that a sequence of residues containing a non-residue can miss `-1` among its
+  signed subproducts: at any length when `(e - 1)/2` is composite, and below length
+  `(e - 1)/2` at safe primes. His `notes/nonsq-b.md` (Brief 68, 13 December 2026) calls a
+  residue "full" when every prime in its non-residue classes gives a solution by itself, and a
+  bounded computation there (residues up to 3000, primes below 6000) finds 1, 2, 4, 3, 7, 15
+  and their inverses to be the only full ones.
+* [pasky/erdos-straus](https://github.com/pasky/erdos-straus): `LONGSHOT_PIGEONHOLE.md`
+  (11 October 2026), Lemmas 1.1 and 1.2, describes the test by signed products of the prime
+  factors and proves that a non-residue factor is necessary. `DETERMINISTIC_EXISTENCE.md`
+  (13 October 2026), Proposition 6.3, proves that the signed products fill the subgroup
+  generated by the prime factors for every `N` prime to `e` exactly when `e | 24`, with
+  witnesses from Dirichlet's theorem, as here.
+* Dahan, arXiv:2611.08717, Theorem 9.10(d): the tested numbers at a prime shift `p` have the
+  common divisor `gcd((p + 1)/4, 6)`; one non-residue prime factor suffices at `p = 7`, and the
+  sufficient numbers of such factors given there at `p = 11` and `p = 23` are 3.
+* [Arksine06/erdos-straus](https://github.com/Arksine06/erdos-straus),
+  `papers/row-obstructions.md` (29 December 2026; not read in full): when 2 generates the
+  kernel of the character modulo the shift and the tested number is divisible by a high enough
+  power of 2, a prime factor of negative sign decides whether a solution of either type exists.
 
 ## Complete moduli (`CompleteModuli.lean`)
 
@@ -85,14 +145,29 @@ prime to `f` such that the residue `-k²` is not supplied, checked by kernel eva
 (`decide +kernel`). The theorem depends only on the axioms `propext`, `Classical.choice` and
 `Quot.sound`.
 
-Earlier work. The notion of a complete modulus, the completeness of 3, 7 and 15, and the fact
-that only finitely many moduli are complete are in pasky/erdos-straus, `Z57_BFII.md`,
-Proposition 3.1, with a computation that finds no other complete modulus below 4000. The
-finiteness proof there compares `d₃(m) = m^{o(1)}` with `φ(f) = f^{1 - o(1)}` and gives no
-explicit bound. A. Husain's note `notes/nonsq-b.md` (Brief 68, 13 December 2026) also observes
-that at `j = 3, 7, 15` these classes are exactly the non-residue classes and that they are not at
-`j = 11` and `31`. This file adds the explicit bound and the finite check. It completes that
-proposition and is not a new direction.
+Earlier work. The same classification was proved earlier for two smaller families of classes at
+these moduli, and stated without an explicit bound for the family used here.
+
+* CENTL, `JACOBI-SATURATION.md` (14 August 2026): for the classes `-e` and `-4e (mod 4k - 1)`,
+  `e | k`, which are the supplied classes with `c = 1` or `a = 1`, the only moduli at which
+  they fill the Jacobi-negative half are 3, 7 and 15. The proof there is different: such a
+  modulus must have `k` a power of 2, and then `φ(2ⁿ - 1) = 2n`.
+* pasky/erdos-straus, `FOUR_SPECIFIC.md`, Theorem 4.2 (14 October 2026): for the classes
+  `-u (mod A)`, `u | A + 1`, the moduli `A` that serve every class with `(-A/p) = -1` are
+  exactly 2, 3, 5, 7, 8, 15 and 20. The proof compares a divisor count with `φ(A)`, as here,
+  with a Rosser–Schoenfeld bound and a check up to 3000.
+* pasky/erdos-straus, `Z57_BFII.md`, Proposition 3.1 (5 November 2026): for the family used
+  here, the notion of a complete modulus, the completeness of 3, 7 and 15, the fact that only
+  finitely many moduli are complete, a computation that finds no other below 4000, and the
+  coverage ratios 9/11 at the modulus 23, 3/4 at 39 and 3/5 at 11. The finiteness proof
+  compares `d₃(m) = m^{o(1)}` with `φ(f) = f^{1 - o(1)}` and gives no explicit bound.
+* A. Husain's note `notes/nonsq-b.md` (Brief 68, 13 December 2026) observes that at
+  `j = 3, 7, 15` these classes are exactly the non-residue classes and that they are not at
+  `j = 11` and `31`.
+
+At a modulus `4 m - 1` the Jacobi-negative classes of the first two families are among the
+supplied classes, so those classifications do not imply this one. This file adds the explicit bound and the finite check for
+the full family. It completes Proposition 3.1 of `Z57_BFII.md` and is not a new direction.
 
 A computation (not formalized) shows that every other modulus `4 m - 1` with `m ≤ 60000` supplies
 at most 9/11 of the residues with Jacobi symbol `-1`, a value attained only at the modulus 23; the
