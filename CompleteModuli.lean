@@ -5,9 +5,10 @@ import OnlyExactShifts
 
 For positive integers `a, c, d` put `f = 4 a c d - 1`. Every `n` with `f ∣ c n + a`, that is
 `n ≡ -a/c (mod f)`, has a solution of `4/n = 1/x + 1/y + 1/z` (`supplied_solution`). These are
-the Type II classes in the Bloom–Elsholtz covering form of the Erdős–Straus conjecture. In the
-list of solvable congruences of Elsholtz–Tao (their Proposition 1.9; statement not checked
-against the paper here) they are the classes `n ≡ -4 a² d (mod f)` with `4 a d ∣ f + 1`.
+the Type II classes in the Bloom–Elsholtz covering form of the Erdős–Straus conjecture
+(arXiv:2210.04496, Theorem 1). In the list of solvable congruences of Elsholtz–Tao
+(arXiv:1107.1010, Proposition 1.9) they are the classes `n ≡ -4 a² d (mod f)` with
+`4 a d ∣ f + 1`.
 
 Fix the modulus `f = 4 m - 1`. A residue `r` is *supplied* by `f` if it lies in one of these
 classes for some factorization `m = a c d` (`Supplied`). A supplied residue has Jacobi symbol
@@ -35,7 +36,10 @@ The notion of a complete modulus and the completeness of 3, 7 and 15 are in the 
 `Z57_BFII.md` (Proposition 3.1) of the public repository `pasky/erdos-straus`. That file also
 shows that only finitely many moduli are complete, by `d₃(m) = m^{o(1)}` against
 `φ(f) = f^{1 - o(1)}`, and reports a computation that finds no other complete modulus below
-4000. The present file proves that there is no other complete modulus at all.
+4000. A. Husain's note `notes/nonsq-b.md` (Brief 68, 13 December 2026, repository
+`Adeel-19U/erdos-straus-lean`, branch `research-notes`) also observes that these classes are
+exactly the non-residue classes at the moduli 3, 7 and 15 and are not at 11 and 31. The present
+file proves that there is no other complete modulus at all.
 -/
 
 set_option maxHeartbeats 4000000
