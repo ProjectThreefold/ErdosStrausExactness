@@ -8,7 +8,9 @@ Jacobi symbol is `-1`: `2 (mod 3)`; `3, 5, 6 (mod 7)`; `7, 11, 13, 14 (mod 15)`.
 
 Prior work. These statements were known before this repository, mostly for hard primes, and
 Lean proofs of several of them existed (the shift 7 by Anaxia, the shifts 3 and 7 by Hughes, the
-first denominators at 3, 7 and 15 by cktang88, below). The repository proves both directions of
+sufficient direction at 3, 7 and 15 for primes by Hanyu Wang, the first denominator at 3 by
+tlliuca and by Di Vito, the first denominators at 3, 7 and 15 by cktang88, below). The
+repository proves both directions of
 all six cases in one form, for every `n` in Mordell's classes. Sources marked "not read in
 full" were checked only at the statements cited.
 
@@ -51,6 +53,33 @@ full" were checked only at the statements cited.
   `ESC/SmallK.lean` (`exceptional`) proves for a hard prime `p` with no solution of that
   project's unit-quotient kind that no prime factor `q` of `(3 p + 1)/4`, `(7 p + 1)/4` or
   `(15 p + 1)/4` has `(q/p) = -1`. These Lean proofs are earlier than the ones here.
+* Hanyu Wang,
+  [whyqwqwhy/erdos-straus-mathkg-swarm](https://github.com/whyqwqwhy/erdos-straus-mathkg-swarm)
+  (one commit, 29 November 2026; not read in full: the Lean statements cited, not their proofs),
+  proves in Lean for a prime `p` with no solution: every divisor of `(p + 3)/4` is `≡ 1 (mod 3)`
+  if `p ≡ 1 (mod 24)` (`counterexample_mod3_divisor_lock`); every prime factor of `(p + 7)/4`
+  and of `(7 p + 1)/4` is a residue modulo 7 (`counterexample_mod7_dual_factor_lock`); and, if
+  `p ≡ 1 (mod 48)`, every prime factor of `(p + 15)/4` and of `(15 p + 1)/4` is
+  `≡ 1, 2, 4, 8 (mod 15)` (`counterexample_mod15_dual_lock_mod48`). So a non-residue prime factor
+  gives a solution; at 15 the primes `p ≡ 25 (mod 48)` are left out. Its `ConductorThreeProof`
+  proves both directions at the shift 3 for the number `p c` with `p` prime and
+  `p ≡ c ≡ 1 (mod 3)`, and `no_zmod_sq_divisor_of_all_qr_prime_factors` the necessity for
+  `(p + q)/4` at a prime shift `q ≡ 3 (mod 4)` when `p` is a square modulo `q`.
+* [tlliuca/erdos-straus-lean](https://github.com/tlliuca/erdos-straus-lean) (29 November 2026;
+  `Greedy.lean` read in full) proves in Lean both directions for the first denominator
+  `x = (n + 3)/4` of any `n` with `n x ≡ 1 (mod 3)`: a solution with this `x` exists exactly when
+  `n x` has a divisor `≡ 2 (mod 3)` (`firstDenominatorShiftThree`).
+  [DiVitoTommaso/egyptian-fractions-depth](https://github.com/DiVitoTommaso/egyptian-fractions-depth)
+  (10 December 2026; `PAPER.md` read in full, the Lean file at the statement cited) proves the
+  corresponding statement for primes `p ≡ 1 (mod 4)` (`erdos_straus_depth0`). The Lean proofs of
+  Wang, tlliuca and Di Vito are earlier than cktang88's.
+* On paper, the shift 3 in the same form is in
+  [pottertech/erdos-straus-divisor-residue](https://github.com/pottertech/erdos-straus-divisor-residue)
+  (14 August 2026, as the definition of its hard cases; not read in full), and the shifts 3 and 7
+  for primes `p ≡ 1 (mod 24)` are in the entry "THETA" of the atlas in
+  [KokunoYumeto/erdos-straus-workbench](https://github.com/KokunoYumeto/erdos-straus-workbench)
+  (14 December 2026; the entry read in full, the rest of the atlas not), stated through theta
+  coefficients, with lists of the failures at 11, 19, 23 and 27.
 
 The Type I number here is `(e n + 1)/4`, as in Newton's and Husain's work. CENTL, Casafranca,
 Anaxia and Dahan's first paper (arXiv:2608.24035) describe Type I through a second target for
@@ -229,6 +258,15 @@ them in Lean in the two forms above and prove that no other pair is exact.
   non-residue factor exists. Its `research/SmallK.md` describes on paper the misses of
   `(11 p + 1)/4` with a non-residue factor (besides one 3 and primes `≡ 1 (mod 11)`: one prime
   `≡ 2` and one `≡ 6`), with the primes 107881 and 534601, both `≡ 361 (mod 840)`.
+  Hanyu Wang's library (above; 29 November 2026) proves in Lean, for primes `p ≡ 1 (mod 4)`
+  with no solution, that every prime factor of `(11 p + 1)/4`, and of `(p + 11)/4` when
+  `(p/11) = +1`, is a residue modulo 11 if 9 or 15 divides that number
+  (`counterexample_k11_type1_lock`, `counterexample_k11_type2_lock`; the divisor 9 here, and 12
+  or 18 in its locks at 23, are those of Dahan's Theorem 9.10(d)). On the classes 169, 289 and 529 the divisor
+  15 is forced in both types, so this is the sufficient direction at those six pairs, for primes,
+  in Type II only when `(p/11) = +1`. Its other locks (at 23, 31, 35, 39, 47 and 63, and of Type I
+  at larger shifts) assume divisors such as 12, 20, 72 or powers of 2 and 3, which no class
+  modulo 840 forces.
 
 How the two forms are related. The two targets of CENTL, linsen69 and cktang88's direct test
 belong to the number `(p + k)/4`; the second of them is the Type II test here. The Type I
@@ -249,7 +287,12 @@ proves it at every other pair. Read in full for this (1 January 2027): both lins
 archives, Casafranca's note, Bebeshin's paper, the CENTL files cited here without the mark
 "not read in full", and 32 files of cktang88 on the fixed shifts. Searched by keyword only:
 the rest of CENTL and of cktang88, pasky, Husain's 50 branches, Anaxia, Arksine06, Hughes and
-Algorandius. Not read: the papers of Liu and Wang named above, two further notes of Bebeshin,
+Algorandius. The repositories cited by cktang88 that had not been opened were opened on
+1 January 2027: the files of Wang, tlliuca and Di Vito cited above, Q. Liu's note on prime
+squares ([straysheep1228/erdos-straus-prime-squares](https://github.com/straysheep1228/erdos-straus-prime-squares))
+and KokunoYumeto's entry "THETA" were read, the rest searched by keyword; none states these
+lists or a failure at every other pair. Not read: the Zenodo papers of Liu Lijia and B. Wang
+named above, two further notes of Bebeshin,
 and Newton's paper beyond the statements cited. Both papers of Dahan were read in full
 (1 January 2027); neither states the class-by-class lists. So the complete list is not
 claimed as new. It is machine-checked here, for every shift and every class.
