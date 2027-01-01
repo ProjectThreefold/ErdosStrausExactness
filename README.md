@@ -7,8 +7,9 @@ classes modulo 840 and for `e = 3, 7, 15`, each of the numbers `(n + e)/4` (Type
 Jacobi symbol is `-1`: `2 (mod 3)`; `3, 5, 6 (mod 7)`; `7, 11, 13, 14 (mod 15)`.
 
 Prior work. These statements were known before this repository, mostly for hard primes, and
-Lean proofs of several of them existed (the shift 7 by Anaxia, the shifts 3 and 7 by Hughes, the
-sufficient direction at 3, 7 and 15 for primes by Hanyu Wang, the first denominator at 3 by
+Lean proofs of several of them exist, earlier or independent (the shift 7 by Anaxia, the shifts 3
+and 7 by Hughes, the sufficient direction at 3, 7 and 15 for primes by Hanyu Wang and, as divisor
+predicates, by Arksine06, the first denominator at 3 by
 tlliuca and by Di Vito, the first denominators at 3, 7 and 15 by cktang88, below). The
 repository proves both directions of
 all six cases in one form, for every `n` in Mordell's classes. Sources marked "not read in
@@ -17,15 +18,20 @@ full" were checked only at the statements cited.
 * Type II, `e = 3, 7`. The CENTL project
   ([chasebryan/centl](https://github.com/chasebryan/centl), `research/erdos-straus/`, files
   `FAB-HARD-FIRST-FILTERS.md`, `STRONG-ES-Q7-EXACT-FILTER.md` and `STRONG-ES-Q3-Q7-SIEVE.md`,
-  14–15 August 2026; the second read in full, the other two not) states both as exact filters
-  for hard primes. They are Theorem 2.9(b) of B. Dahan, arXiv:2611.08717 (5 November 2026;
-  read in full), stated for primes `n ≡ 1 (mod 24)` and for both targets of `(n + c)/4`. Lean
-  proofs of the complete description at the shift 7 for primes `p ≡ 1 (mod 4)` are in
+  14–15 August 2026; all three read in full) states both as exact filters for hard primes;
+  `FAB-HARD-FIRST-FILTERS.md` §3 proves the sufficient direction at 3, and its §4 the sufficient
+  direction for the Type I number `(3 p + 1)/4`. They are Theorem 2.9(b) of B. Dahan, arXiv:2611.08717 (5 November 2026;
+  read in full), stated for primes `n ≡ 1 (mod 24)` and for both targets of `(n + c)/4`. A Lean
+  proof of the complete description of the first denominator `(p + 7)/4`, with both targets,
+  for primes `p ≡ 1 (mod 4)` is in
   [anaxia-research/ErdosProblem1](https://github.com/anaxia-research/ErdosProblem1),
-  `first-denominators/lean/FirstDenominators/M7.lean` (16 November 2026; not read in full), and
-  the shifts 3 and 7 are formalized in
+  `first-denominators/lean/FirstDenominators/M7.lean` (16 November 2026; read in full); on hard
+  primes the two targets coincide and this is the Type II statement at 7. T. B. Hughes's
   [mathdiscoveries/erdos-straus-type-ii](https://github.com/mathdiscoveries/erdos-straus-type-ii)
-  (not read in full).
+  (31 December 2026; the statements read, not the proofs) proves in Lean that the Type II test
+  fails at 3 for a prime `p ≡ 1 (mod 4)` exactly when `p ≡ 1 (mod 24)` and every prime factor of
+  `(p + 3)/4` is `≡ 1 (mod 3)` (`shift3_fail_iff`), and at 7 for a prime `p ≡ 1 (mod 24)` exactly
+  when every prime factor of `(p + 7)/4` is a residue modulo 7 (`shift7_fail_iff_of_mod24`).
 * Type II, `e = 15`. Stated for hard primes, with a computational check, in §4 of A.
   Casafranca's note ([AndyRCC/erdos-straus](https://github.com/AndyRCC/erdos-straus),
   doi:10.5281/zenodo.24569380, 26 November 2026), which also states the cases `e = 3, 7` and
@@ -67,6 +73,11 @@ full" were checked only at the statements cited.
   proves both directions at the shift 3 for the number `p c` with `p` prime and
   `p ≡ c ≡ 1 (mod 3)`, and `no_zmod_sq_divisor_of_all_qr_prime_factors` the necessity for
   `(p + q)/4` at a prime shift `q ≡ 3 (mod 4)` when `p` is a square modulo `q`.
+* [Arksine06/erdos-straus-lean](https://github.com/Arksine06/erdos-straus-lean)
+  (`RowSigns.lean`, 29 December 2026; read in full) proves in Lean, as divisor predicates, the
+  sufficient direction at the first denominators `(p + 3)/4`, `(p + 7)/4` and `(p + 15)/4` (with
+  `p ≡ 1 (mod 8)` at 7 and 15): a prime factor with Jacobi symbol `-1` gives divisor hits of both
+  kinds at 3 and 7, and of one of the two kinds at 15.
 * [tlliuca/erdos-straus-lean](https://github.com/tlliuca/erdos-straus-lean) (29 November 2026;
   `Greedy.lean` read in full) proves in Lean both directions for the first denominator
   `x = (n + 3)/4` of any `n` with `n x ≡ 1 (mod 3)`: a solution with this `x` exists exactly when
@@ -202,7 +213,7 @@ are not a new direction.
   lists here refine this from the modulus 24 to 840: at 11 on the classes 169, 289 and 529 the
   forced divisor is 15 and the quotients of its divisors fill the squares modulo 11.
 * [Arksine06/erdos-straus](https://github.com/Arksine06/erdos-straus),
-  `papers/row-obstructions.md` (29 December 2026; not read in full): when 2 generates the
+  `papers/row-obstructions.md` (29 December 2026; read in full): when 2 generates the
   kernel of the character modulo the shift and the tested number is divisible by a high enough
   power of 2, a prime factor of negative sign decides whether a solution of either type exists.
 
@@ -264,7 +275,14 @@ them in Lean in the two forms above and prove that no other pair is exact.
   fail at a prime `p = 24t + 1`: at 11 and 23 a failure allows, besides residue prime factors
   only, one prime factor in a fixed pair of non-residue classes (`{2, 6}` modulo 11, `{5, 14}`
   modulo 23) or one in each, all other prime factors being `≡ 1`; at 23 only the residue
-  condition remains when `t` is odd.
+  condition remains when `t` is odd. A. Bebeshin, "Prescribed search depth and the shift 11 in the
+  Erdős–Straus equation", Zenodo, 27 November 2026, doi:10.5281/zenodo.24603677 (read in full),
+  Theorem 3.2 and Corollary 4.1: for primes `p ≡ 1 (mod 24)` with `p ≡ 2, 6, 7, 8 (mod 11)` it
+  classifies the failures at `x = (p + 11)/4` of the other target (Type I at that same
+  denominator, not the Type II test here), restricted to divisors with prime squarefree part. At `p ≡ 2, 6 (mod 11)` such a failure, where exactly one prime factor of
+  `(p + 11)/12` counted with multiplicity is outside `1 (mod 11)` and it is a non-residue, rules
+  out both targets. These failures cannot lie on the classes 169, 289 and 529, where 5 divides
+  the tested number.
 * Lean. [cktang88/erdos-strauss-conjecture](https://github.com/cktang88/erdos-strauss-conjecture)
   (11 to 13 December 2026; 22 notes, 9 reviews and `ESC/DualWindow.lean` read in full, out of
   185 notes and 175 Lean files) proves in Lean an exact description of the failures at the
@@ -311,14 +329,18 @@ proves it at every other pair. Read in full for this (1 January 2027): both lins
 archives, Casafranca's note, Bebeshin's paper, the CENTL files cited here without the mark
 "not read in full", and 32 files of cktang88 on the fixed shifts. Searched by keyword only:
 the rest of CENTL and of cktang88, pasky, Husain's 50 branches, Anaxia, Arksine06, Hughes and
-Algorandius. The repositories cited by cktang88 that had not been opened were opened on
+Algorandius; of these, Anaxia's `M7.lean`, Arksine06's `row-obstructions.md` and `RowSigns.lean`
+and CENTL's Q3–Q7, Q23 and FAB files were later read in full, and Hughes's statements were read. The repositories cited by cktang88 that had not been opened were opened on
 1 January 2027: the files of Wang, tlliuca and Di Vito cited above, Q. Liu's note on prime
 squares ([straysheep1228/erdos-straus-prime-squares](https://github.com/straysheep1228/erdos-straus-prime-squares))
 and KokunoYumeto's entry "THETA" were read, the rest searched by keyword; none states these
 lists or a failure at every other pair. Newton's, Liu Lijia's and Baohua Wang's papers and the
 Hexagon preprint 2612.00589 were read on 1 January 2027 as far as marked above; none states
-these lists or a failure at every other pair. Not read: two further notes of Bebeshin and the
-rest of those papers. Both papers of Dahan were read in full
+these lists or a failure at every other pair. Bebeshin's note on the shift 11 (doi:10.5281/zenodo.24603677) was
+read in full (1 January 2027); it states neither. Read at their abstracts only: his note on prime
+support (doi:10.5281/zenodo.24618560) and Kastoris's two notes (doi:10.5281/zenodo.24695010,
+doi:10.5281/zenodo.24733276); no abstract states these lists or a failure at every other pair.
+Not read: the rest of those papers. Both papers of Dahan were read in full
 (1 January 2027); neither states the class-by-class lists. So the complete list is not
 claimed as new. It is machine-checked here, for every shift and every class.
 
