@@ -11,8 +11,8 @@ pair `(u, v)` of `N ^ 2` with `e ∣ u + v`.
 
 * `Wit.okI` and `Wit.okII` are the checks of a row as Booleans; `strongI_of_wit` and
   `strongII_of_wit` turn a checked row into the statement.
-* `witsI` (205 rows) and `witsII` (74 rows) are the tables; the kernel evaluates their checks
-  (`witsI_ok`, `witsII_ok`).
+* `witsI` (205 rows) and `witsII` (74 rows) are the tables, in parts of at most 35 rows; the
+  kernel evaluates the checks of each part (`witsI_ok`, `witsII_ok`).
 * `strongI_of_mem` and `strongII_of_mem` give the statement at every pair `(e, h)` of a table.
 
 The tables cover the pairs `(e, h)` at which the general constructions of the later files do not
@@ -98,8 +98,8 @@ theorem strongII_of_wit {w : Wit} (hw : w.okII = true) :
 
 /-! ## The tables -/
 
-/-- Type I witnesses, one row for each pair `(e, h)`. -/
-def witsI : List Wit :=
+/-- A part of `witsI`. -/
+def witsI1 : List Wit :=
   [⟨11, 1, 6721, [3, 61, 101], 11, 549, 1⟩,
     ⟨11, 121, 1801, [3, 13, 127], 12, 9, 13⟩,
     ⟨11, 361, 32281, [3, 127, 233], 16, 1143, 1⟩,
@@ -134,8 +134,13 @@ def witsI : List Wit :=
     ⟨63, 361, 117961, [2, 521, 1783], 43, 521, 3179089⟩,
     ⟨63, 529, 4729, [2, 167, 223], 15, 167, 49729⟩,
     ⟨79, 1, 7561, [2, 5, 109, 137], 12, 548, 5⟩,
-    ⟨79, 121, 74041, [2, 5, 349, 419], 21, 351122, 349⟩,
-    ⟨79, 361, 2041, [2, 5, 29, 139], 12, 50, 29⟩,
+    ⟨79, 121, 74041, [2, 5, 349, 419], 21, 351122, 349⟩]
+
+theorem witsI1_ok : witsI1.all Wit.okI = true := by decide +kernel
+
+/-- A part of `witsI`. -/
+def witsI2 : List Wit :=
+  [⟨79, 361, 2041, [2, 5, 29, 139], 12, 50, 29⟩,
     ⟨83, 1, 14281, [3, 7, 103, 137], 12, 63, 103⟩,
     ⟨83, 169, 6049, [3, 7, 43, 139], 12, 973, 1849⟩,
     ⟨87, 121, 81601, [2, 7, 331, 383], 20, 2, 2379148891⟩,
@@ -169,8 +174,13 @@ def witsI : List Wit :=
     ⟨191, 289, 9529, [2, 3, 5, 29, 523], 23, 116, 75⟩,
     ⟨191, 361, 5401, [2, 3, 53, 811], 29, 954, 1⟩,
     ⟨191, 529, 522169, [2, 3, 5, 887, 937], 31, 18, 937⟩,
-    ⟨223, 1, 10921, [2, 7, 157, 277], 17, 1108, 7⟩,
-    ⟨223, 169, 28729, [2, 7, 233, 491], 23, 11812969, 233⟩,
+    ⟨223, 1, 10921, [2, 7, 157, 277], 17, 1108, 7⟩]
+
+theorem witsI2_ok : witsI2.all Wit.okI = true := by decide +kernel
+
+/-- A part of `witsI`. -/
+def witsI3 : List Wit :=
+  [⟨223, 169, 28729, [2, 7, 233, 491], 23, 11812969, 233⟩,
     ⟨239, 1, 21001, [2, 3, 5, 151, 277], 17, 453, 25⟩,
     ⟨239, 121, 5161, [2, 3, 5, 19, 541], 24, 3, 475⟩,
     ⟨239, 361, 39001, [2, 3, 5, 173, 449], 22, 692, 25⟩,
@@ -204,8 +214,13 @@ def witsI : List Wit :=
     ⟨575, 361, 23881, [2, 3, 727, 787], 29, 1454, 5574321⟩,
     ⟨575, 529, 194569, [2, 3, 1433, 3253], 58, 2866, 9⟩,
     ⟨671, 1, 5881, [2, 3, 7, 83, 283], 17, 41601, 1⟩,
-    ⟨671, 169, 23689, [2, 3, 5, 7, 127, 149], 13, 1341, 1⟩,
-    ⟨719, 1, 39481, [2, 3, 5, 229, 1033], 33, 50, 9297⟩,
+    ⟨671, 169, 23689, [2, 3, 5, 7, 127, 149], 13, 1341, 1⟩]
+
+theorem witsI3_ok : witsI3.all Wit.okI = true := by decide +kernel
+
+/-- A part of `witsI`. -/
+def witsI4 : List Wit :=
+  [⟨719, 1, 39481, [2, 3, 5, 229, 1033], 33, 50, 9297⟩,
     ⟨719, 121, 136201, [2, 3, 5, 691, 1181], 35, 1909924, 17715⟩,
     ⟨719, 361, 94441, [2, 3, 5, 7, 229, 353], 19, 490, 229⟩,
     ⟨783, 1, 956761, [2, 7, 3463, 3863], 63, 4, 2269999550903⟩,
@@ -239,8 +254,13 @@ def witsI : List Wit :=
     ⟨2015, 169, 107689, [2, 3, 7, 353, 3659], 61, 120494529, 2471⟩,
     ⟨2239, 1, 111721, [2, 5, 7, 331, 2699], 52, 132251, 109561⟩,
     ⟨2351, 1, 214201, [2, 3, 7, 1453, 2063], 46, 6, 101087⟩,
-    ⟨2351, 169, 5209, [2, 3, 5, 7, 61, 239], 16, 228484, 8967⟩,
-    ⟨2399, 1, 157081, [2, 3, 5, 569, 5519], 75, 9712830, 5519⟩,
+    ⟨2351, 169, 5209, [2, 3, 5, 7, 61, 239], 16, 228484, 8967⟩]
+
+theorem witsI4_ok : witsI4.all Wit.okI = true := by decide +kernel
+
+/-- A part of `witsI`. -/
+def witsI5 : List Wit :=
+  [⟨2399, 1, 157081, [2, 3, 5, 569, 5519], 75, 9712830, 5519⟩,
     ⟨2399, 121, 20281, [2, 3, 5, 373, 1087], 33, 2174, 225⟩,
     ⟨2399, 361, 8761, [2, 3, 5, 7, 131, 191], 14, 102966, 191⟩,
     ⟨2799, 1, 360361, [2, 5, 7, 1889, 1907], 44, 3814, 874238645⟩,
@@ -274,8 +294,13 @@ def witsI : List Wit :=
     ⟨8711, 289, 3649, [2, 3, 5, 7, 79, 479], 22, 34839, 5⟩,
     ⟨9407, 1, 128521, [2, 3, 7, 2351, 3061], 56, 9404, 3⟩,
     ⟨9407, 169, 232009, [2, 3, 7, 2447, 5309], 73, 21236, 53890281⟩,
-    ⟨10079, 1, 152041, [2, 3, 5, 7, 1097, 1663], 41, 161259, 5⟩,
-    ⟨11199, 1, 42841, [2, 5, 7, 677, 2531], 51, 124019, 458329⟩,
+    ⟨10079, 1, 152041, [2, 3, 5, 7, 1097, 1663], 41, 161259, 5⟩]
+
+theorem witsI5_ok : witsI5.all Wit.okI = true := by decide +kernel
+
+/-- A part of `witsI`. -/
+def witsI6 : List Wit :=
+  [⟨11199, 1, 42841, [2, 5, 7, 677, 2531], 51, 124019, 458329⟩,
     ⟨11759, 1, 12601, [2, 3, 5, 7, 419, 421], 21, 20950, 531723⟩,
     ⟨14111, 1, 242761, [2, 3, 7, 619, 32941], 182, 1532644, 1614109⟩,
     ⟨14111, 169, 25369, [2, 3, 5, 7, 229, 1861], 44, 9517206108, 175⟩,
@@ -306,8 +331,18 @@ def witsI : List Wit :=
     ⟨352799, 1, 6578041, [2, 3, 5, 7, 39161, 70549], 266, 350, 352449⟩,
     ⟨705599, 1, 141961, [2, 3, 5, 7, 1951, 61121], 248, 78451309461, 9755⟩]
 
-/-- Type II witnesses, one row for each pair `(e, h)`. -/
-def witsII : List Wit :=
+theorem witsI6_ok : witsI6.all Wit.okI = true := by decide +kernel
+
+/-- Type I witnesses, one row for each pair `(e, h)`. -/
+def witsI : List Wit := witsI1 ++ witsI2 ++ witsI3 ++ witsI4 ++ witsI5 ++ witsI6
+
+theorem witsI_ok : witsI.all Wit.okI = true := by
+  unfold witsI
+  simp only [List.all_append, witsI1_ok, witsI2_ok, witsI3_ok, witsI4_ok,
+    witsI5_ok, witsI6_ok, Bool.and_self]
+
+/-- A part of `witsII`. -/
+def witsII1 : List Wit :=
   [⟨11, 1, 73921, [3, 61, 101], 11, 549, 1⟩,
     ⟨11, 121, 2641, [3, 13, 17], 5, 9, 13⟩,
     ⟨11, 361, 10441, [3, 13, 67], 9, 9, 13⟩,
@@ -342,8 +377,13 @@ def witsII : List Wit :=
     ⟨79, 361, 91081, [2, 5, 43, 53], 8, 212, 25⟩,
     ⟨95, 1, 57961, [2, 3, 41, 59], 8, 36, 59⟩,
     ⟨95, 121, 23641, [2, 3, 23, 43], 7, 92, 3⟩,
-    ⟨95, 169, 20329, [2, 3, 23, 37], 7, 92, 3⟩,
-    ⟨95, 289, 38089, [2, 3, 37, 43], 7, 86, 9⟩,
+    ⟨95, 169, 20329, [2, 3, 23, 37], 7, 92, 3⟩]
+
+theorem witsII1_ok : witsII1.all Wit.okII = true := by decide +kernel
+
+/-- A part of `witsII`. -/
+def witsII2 : List Wit :=
+  [⟨95, 289, 38089, [2, 3, 37, 43], 7, 86, 9⟩,
     ⟨95, 361, 42361, [2, 3, 29, 61], 8, 1044, 1⟩,
     ⟨95, 529, 103849, [2, 3, 61, 71], 9, 284, 1⟩,
     ⟨111, 1, 21001, [2, 7, 13, 29], 6, 98, 13⟩,
@@ -377,15 +417,25 @@ def witsII : List Wit :=
     ⟨959, 361, 25561, [2, 3, 5, 13, 17], 5, 4, 2873⟩,
     ⟨1119, 1, 51241, [2, 5, 7, 11, 17], 5, 3332, 25⟩,
     ⟨1679, 1, 118441, [2, 3, 5, 7, 11, 13], 4, 2, 525525⟩,
-    ⟨2015, 169, 52249, [2, 3, 7, 17, 19], 5, 1862, 153⟩,
-    ⟨3359, 1, 116761, [2, 3, 5, 7, 11, 13], 4, 63700, 121⟩,
+    ⟨2015, 169, 52249, [2, 3, 7, 17, 19], 5, 1862, 153⟩]
+
+theorem witsII2_ok : witsII2.all Wit.okII = true := by decide +kernel
+
+/-- A part of `witsII`. -/
+def witsII3 : List Wit :=
+  [⟨3359, 1, 116761, [2, 3, 5, 7, 11, 13], 4, 63700, 121⟩,
     ⟨4095, 289, 54889, [2, 73, 101], 11, 20402, 73⟩,
     ⟨4095, 361, 2459881, [2, 479, 643], 26, 2, 147530563⟩,
     ⟨25599, 1, 771961, [2, 5, 127, 157], 13, 2, 63306325⟩]
 
-theorem witsI_ok : witsI.all Wit.okI = true := by decide +kernel
+theorem witsII3_ok : witsII3.all Wit.okII = true := by decide +kernel
 
-theorem witsII_ok : witsII.all Wit.okII = true := by decide +kernel
+/-- Type II witnesses, one row for each pair `(e, h)`. -/
+def witsII : List Wit := witsII1 ++ witsII2 ++ witsII3
+
+theorem witsII_ok : witsII.all Wit.okII = true := by
+  unfold witsII
+  simp only [List.all_append, witsII1_ok, witsII2_ok, witsII3_ok, Bool.and_self]
 
 /-- Type I: at every pair `(e, h)` of the table some `n ≡ h (mod 840)` has a tested number that
 fails the test while its square passes. -/
