@@ -1,4 +1,8 @@
-import DivisorPairs
+module
+
+public import DivisorPairs
+
+@[expose] public section
 
 /-!
 # Explicit witnesses on single classes

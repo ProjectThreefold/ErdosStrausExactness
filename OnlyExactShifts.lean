@@ -1,4 +1,8 @@
-import ErdosStrausExactness
+module
+
+public import ErdosStrausExactness
+
+@[expose] public section
 
 /-!
 # Only the shifts 3, 7 and 15 are exact

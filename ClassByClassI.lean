@@ -1,6 +1,10 @@
-import ClassWitnesses
-import ClassConstructionI
-import ExactByCofactor
+module
+
+public import ClassWitnesses
+public import ClassConstructionI
+public import ExactByCofactor
+
+@[expose] public section
 
 /-!
 # Type I, class by class

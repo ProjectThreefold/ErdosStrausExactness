@@ -1,4 +1,8 @@
-import OnlyExactShifts
+module
+
+public import OnlyExactShifts
+
+@[expose] public section
 
 /-!
 # Divisor pairs of `s * P₁ ⋯ P_k`

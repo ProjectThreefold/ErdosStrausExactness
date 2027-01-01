@@ -1,4 +1,8 @@
-import OnlyExactShifts
+module
+
+public import OnlyExactShifts
+
+@[expose] public section
 
 /-!
 # Exactness on single classes

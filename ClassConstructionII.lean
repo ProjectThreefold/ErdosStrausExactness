@@ -1,5 +1,9 @@
-import ClassConstructionI
-import DivisorPairs
+module
+
+public import ClassConstructionI
+public import DivisorPairs
+
+@[expose] public section
 
 /-!
 # The Type II construction on a single class

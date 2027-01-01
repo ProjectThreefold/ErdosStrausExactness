@@ -1,7 +1,11 @@
-import ClassWitnesses
-import ClassConstructionII
-import ExactByClass
-import JacobiNecessary
+module
+
+public import ClassWitnesses
+public import ClassConstructionII
+public import ExactByClass
+public import JacobiNecessary
+
+@[expose] public section
 
 /-!
 # Type II, class by class

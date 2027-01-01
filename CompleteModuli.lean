@@ -1,4 +1,8 @@
-import OnlyExactShifts
+module
+
+public import OnlyExactShifts
+
+@[expose] public section
 
 /-!
 # Only the moduli 3, 7 and 15 are complete

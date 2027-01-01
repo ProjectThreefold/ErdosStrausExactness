@@ -1,4 +1,8 @@
-import OnlyExactShifts
+module
+
+public import OnlyExactShifts
+
+@[expose] public section
 
 /-!
 # The Type I construction on a single class

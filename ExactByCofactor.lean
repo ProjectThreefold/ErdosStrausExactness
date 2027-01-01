@@ -1,5 +1,9 @@
-import ExactByClass
-import JacobiNecessary
+module
+
+public import ExactByClass
+public import JacobiNecessary
+
+@[expose] public section
 
 /-!
 # Exactness on single classes: Type I pairs that use the cofactor
