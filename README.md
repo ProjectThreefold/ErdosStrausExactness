@@ -53,6 +53,16 @@ non-residue classes gives a solution by itself, and a bounded computation there 
 Fullness concerns one prime factor at a time; the theorems here concern the whole test, at
 every `e`.
 
+Two further notes of Husain on the same branch anticipate the negative direction in part.
+`notes/half-sieve.md` (Brief 57) reports a computation over all hard primes up to `10⁸`: the
+conditions "every prime factor is a residue" and "no witness" coincide exactly at `e = 3, 7, 15`
+and differ at `e = 11` and `19`. `notes/es-zerosum.md` (Brief 113, Proposition 4) shows, for prime
+`e`, that a sequence of residues containing a non-residue can miss `-1` among its signed
+subproducts: at any length when `(e - 1)/2` is composite, and below length `(e - 1)/2` at safe
+primes. Those statements concern computed primes and abstract sequences. The theorems here give
+integers `n` in Mordell's classes for every `e ≡ 3 (mod 4)`, prime or composite, and for both
+types, and they are machine-checked.
+
 ## Complete moduli (`CompleteModuli.lean`)
 
 Let `m = a c d` and `f = 4 m - 1`. Every `n` with `f | c n + a`, that is `n ≡ -a/c (mod f)`, has
