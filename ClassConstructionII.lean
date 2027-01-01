@@ -492,7 +492,7 @@ theorem validII_all : ∀ r < 840, r % 4 = 3 → ∀ h ∈ mordellList, validII 
   decide +kernel
 
 /-- `e` divides none of the sums of the construction. -/
-def GoodII (e h : ℕ) : Prop :=
+def GoodIIAt (e h : ℕ) : Prop :=
   ∀ xy ∈ leavesZ [-zII (e % 840) h, -zII (e % 840) h ^ 2, tII (e % 840) h], ∀ d1 d2 : ℕ,
     d1 * d2 ∣ gII (e % 840) h → ¬ (e : ℤ) ∣ xy.1 * (d1 : ℤ) + xy.2 * (d2 : ℤ)
 
@@ -516,14 +516,14 @@ theorem isCoprime_of_natAbs {c : ℤ} {e : ℕ} (h : Nat.Coprime c.natAbs e) :
   rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_eq_natAbs_gcd_natAbs, Int.natAbs_natCast]
   exact h
 
-/-- The Type II construction on the class `h`, for a shift with `GoodII e h`: some
+/-- The Type II construction on the class `h`, for a shift with `GoodIIAt e h`: some
 `n ≡ h (mod 840)` prime to `e` has a tested number that fails the test while its square
 passes. -/
 theorem classII_construction (e h : ℕ) (he : e % 4 = 3) (hh : h ∈ mordellList)
-    (hgood : GoodII e h) :
+    (hgood : GoodIIAt e h) :
     ∃ n, n % 840 = h ∧ Nat.Coprime n e ∧ Passes e (((n + e) / 4) ^ 2) ∧
       ¬ Passes e ((n + e) / 4) := by
-  unfold GoodII at hgood
+  unfold GoodIIAt at hgood
   obtain ⟨r, hr⟩ : ∃ r, r = e % 840 := ⟨_, rfl⟩
   rw [← hr] at hgood
   have hrlt : r < 840 := by omega
@@ -552,12 +552,12 @@ theorem classII_construction (e h : ℕ) (he : e % 4 = 3) (hh : h ∈ mordellLis
   have hh529 : h ≤ 529 := by omega
   obtain ⟨q, hq⟩ : ∃ q, q = e / 840 := ⟨_, rfl⟩
   have he840 : e = 840 * q + r := by omega
-  have heZ : (e : ℤ) = 840 * (q : ℤ) + (r : ℤ) := by exact_mod_cast he840
+  have heZ : (e : ℤ) = 840 * (q : ℤ) + (r : ℤ) := by omega
   have h840e : 840 * e ≠ 0 := by omega
   have hg210 : g ∣ 210 ^ 1 := by
     rw [hg, pow_one]
     exact Nat.gcd_dvd_left 210 _
-  have hg0 : 0 < g := Nat.pos_of_ne_zero (by rintro rfl; simp at hg210)
+  have hg0 : 0 < g := Nat.pos_of_dvd_of_pos hg210 (by decide)
   -- the units
   have hge : Nat.Coprime g e := coprime_of_smooth hg210 hr v7
   have hzc : IsCoprime z (e : ℤ) :=
@@ -874,9 +874,9 @@ theorem triplesII_complete : ∀ r < 840, r % 4 = 3 → ∀ h ∈ mordellList,
 
 
 /-- Outside `excIIc`, the shift divides none of the sums of the construction. -/
-theorem goodII_of {e h : ℕ} (he : e % 4 = 3) (hh : h ∈ mordellList) (hexc : (e, h) ∉ excIIc) :
-    GoodII e h := by
-  unfold GoodII
+theorem goodIIAt_of {e h : ℕ} (he : e % 4 = 3) (hh : h ∈ mordellList) (hexc : (e, h) ∉ excIIc) :
+    GoodIIAt e h := by
+  unfold GoodIIAt
   obtain ⟨r, hr⟩ : ∃ r, r = e % 840 := ⟨_, rfl⟩
   rw [← hr]
   have hrlt : r < 840 := by omega
@@ -908,7 +908,7 @@ theorem classII_strong_generic (e h : ℕ) (he : e % 4 = 3) (hh : h ∈ mordellL
     (hexc : (e, h) ∉ excIIc) :
     ∃ n, n % 840 = h ∧ Nat.Coprime n e ∧ Passes e (((n + e) / 4) ^ 2) ∧
       ¬ Passes e ((n + e) / 4) :=
-  classII_construction e h he hh (goodII_of he hh hexc)
+  classII_construction e h he hh (goodIIAt_of he hh hexc)
 
 end ErdosStrausExactness
 
