@@ -15,7 +15,8 @@ full" were checked only at the statements cited.
 * Type II, `e = 3, 7`. The CENTL project
   ([chasebryan/centl](https://github.com/chasebryan/centl), `research/erdos-straus/`, files
   `FAB-HARD-FIRST-FILTERS.md`, `STRONG-ES-Q7-EXACT-FILTER.md` and `STRONG-ES-Q3-Q7-SIEVE.md`,
-  14–15 August 2026; not read in full) states both as exact filters for hard primes. They are
+  14–15 August 2026; the second read in full, the other two not) states both as exact filters
+  for hard primes. They are
   Theorem 2.9(b) of B. Dahan, arXiv:2611.08717 (not read in full). Lean proofs of the complete
   description at the shift 7 for primes `p ≡ 1 (mod 4)` are in
   [anaxia-research/ErdosProblem1](https://github.com/anaxia-research/ErdosProblem1),
@@ -25,10 +26,11 @@ full" were checked only at the statements cited.
   (not read in full).
 * Type II, `e = 15`. Stated for hard primes, with a computational check, in §4 of A.
   Casafranca's note ([AndyRCC/erdos-straus](https://github.com/AndyRCC/erdos-straus),
-  doi:10.5281/zenodo.24569380, 26 November 2026; not read in full), which also states the cases
-  `e = 3, 7`. CENTL's `K15-TWO-TARGET-FILTER.md` (15 August 2026) proves that the test fails
-  when every prime factor is `≡ 1, 2, 4, 8 (mod 15)`, and lists a second failing case with a
-  prime factor `≡ 11 (mod 15)`. By `typeII_fifteen` the test passes in that second case.
+  doi:10.5281/zenodo.24569380, 26 November 2026), which also states the cases `e = 3, 7` and
+  that at each of the three shifts the two targets of `(p + c)/4` hit or miss together.
+  CENTL's `K15-TWO-TARGET-FILTER.md` (15 August 2026) proves that the test fails when every
+  prime factor is `≡ 1, 2, 4, 8 (mod 15)`, and lists a second failing case with a prime factor
+  `≡ 11 (mod 15)`. By `typeII_fifteen` the test passes in that second case.
 * Type I, `e = 7, 15`. Theorem 3.9 of T. Newton, "Divisor-Ratio Arithmetic and Cross-Shift
   Constraints in the Erdős–Straus Problem", Zenodo (2026), doi:10.5281/zenodo.23760689 (not
   read in full), stated for hard-class primes `p = 24t + 1` and for the single-divisor form of
@@ -40,7 +42,8 @@ full" were checked only at the statements cited.
   and their inverses, which correspond to these shifts and their Type I forms, every prime
   factor of the tested number in the classes above gives a solution by itself.
 * [cktang88/erdos-strauss-conjecture](https://github.com/cktang88/erdos-strauss-conjecture)
-  (11 and 12 December 2026; not read in full) proves in Lean, for positive integers `n`, exact
+  (11 and 12 December 2026; its notes `Mordell.md`, `Fifteen.md` and `SmallK.md` read in full,
+  the Lean files at the statements cited) proves in Lean, for positive integers `n`, exact
   tests for a solution with the denominator `(n + 3)/4` or `(n + 7)/4` (`ESC/Mordell.lean`,
   `no_offset_three_iff`, `no_offset_seven_iff`) and, for `n` in Mordell's classes, with the
   denominator `(n + 15)/4` (`ESC/Fifteen.lean`, `no_offset_fifteen_iff`; for primes each of the
@@ -81,7 +84,8 @@ Scope. These theorems are weaker than their short statement suggests in three wa
   computation (not formalized) finds a prime `p ≤ 21169` in Mordell's classes whose tested
   number has such a prime factor and still fails the test, for each type.
   `data/es_prime_witnesses_nonexact_e11_to_999.csv` lists `e`, the type, `p`, the tested number
-  and a prime factor `q` with `J(q | e) = -1`.
+  and a prime factor `q` with `J(q | e) = -1`. Bebeshin's theorem (under "Related work")
+  gives such primes, with a count, for infinitely many prime shifts.
 
 Method. Type II: `(n + e)/4 = s Q R` with `s ∈ {1, 4, 9, 36}` and primes `Q, R ≡ -16 (mod e)` in
 classes modulo `840 e` read from a table. Type I: `(e n + 1)/4 = s Q R` with `s ∈ {1, 2, 3, 6}`, a
@@ -98,11 +102,29 @@ composite, for both types, and they are machine-checked. They complete these obs
 are not a new direction.
 
 * CENTL (August 2026) gives exact descriptions of the Type II failures at the shifts 11 and 23
-  (`STRONG-ES-Q11-EXACT-FILTER.md`, `STRONG-ES-Q23-EXACT-FILTER.md`; not read in full) and
-  finite-state descriptions at the shifts up to 63. They include failures with a non-residue
-  prime factor.
+  (`STRONG-ES-Q11-EXACT-FILTER.md`, read in full; `STRONG-ES-Q23-EXACT-FILTER.md`, not read in
+  full), of the failures of both targets at 19 (`K19-TWO-TARGET-FILTER.md`, read in full) and
+  finite-state descriptions at the shifts up to 63 (not read in full). They include failures
+  with a non-residue prime factor.
 * Casafranca's note, §4: for the primes `c ≥ 23` with `c ≡ 7 (mod 8)` the analogue of the rule
   fails, checked for `c ≤ 79` with prime counterexamples.
+* A. Bebeshin, "Prescribed patterns at the first quadratic nonresidue shifts in the
+  Erdős–Straus equation", Zenodo, 28 November 2026, doi:10.5281/zenodo.24618671. For a prime
+  `p ≡ 1 (mod 840)` take the shifts `s ≡ 3 (mod 4)` that are non-residues modulo `p`, in
+  increasing order; at such a shift `(p + s)/4` has a non-residue prime factor. Theorem 1: for
+  every pattern of hits and misses of length `m` there are prime shifts `q_1 < … < q_m` and, in
+  `(X, 2X]`, at least `c X/(log X)^(f+1)` primes `p ≡ 1 (mod 840)` (`f` the number of misses)
+  whose first `m` such shifts are these, with that pattern. At a miss both targets fail. So
+  the rule fails at actual primes, with a count, at infinitely many prime shifts. The proof
+  chooses the shifts (large, `≡ 11 (mod 12)`); they cannot be prescribed. Its table of examples
+  has misses at the shifts 11, 19, 31 and 43.
+* cktang88, `research/Adaptive.md` (11 December 2026; on paper, after Bebeshin): for every `K`
+  and for arbitrarily large primes `q ≡ 3 (mod 4)` there are infinitely many primes
+  `p ≡ 1 (mod 840)` with least non-residue `q` that miss at `q, 5q, …, (4K − 3)q`, their first
+  `K` non-residue shifts. Liu Lijia, doi:10.5281/zenodo.25677213 (27 December 2026; abstract
+  only, not read in full), announces that any fixed number of the first such shifts can fail
+  together. B. Wang, doi:10.5281/zenodo.24690867 (30 November 2026; abstract only, not read in
+  full), counts the primes that fail at prescribed prime-power shifts.
 * Husain's `notes/half-sieve.md` (Brief 57, on the `research-notes` branch of
   erdos-straus-lean) reports a computation over all hard primes up to `10⁸`: the conditions
   "every prime factor is a residue" and "no witness" coincide exactly at `e = 3, 7, 15` and
@@ -163,15 +185,28 @@ them in Lean in the two forms above and prove that no other pair is exact.
   factors, for `k = 31` on the classes 169 and 289 and `k = 47` on 121 and 289. For `k = 59` on
   361 CENTL's `K59-CLASS-CONDITIONED-HARD-ATLAS.md` proves that a miss forces `(59/p) = +1`.
   They give the prime `54121 ≡ 361` as a failure at `k = 31`. The archive
+  [linsen69/erdos-straus-type-ii-completion](https://github.com/linsen69/erdos-straus-type-ii-completion)
+  (`PROOF.md`, 11 September 2026), consolidated in
   [linsen69/erdos-straus-cross-shift](https://github.com/linsen69/erdos-straus-cross-shift)
-  (`MASTER_PROOF.md`, 12 September 2026; not read in full) proves these five cases by hand
-  (Theorem 2, "completion saturation") and lists the pairs of a class and a prime shift at
-  which its criterion holds: 22 pairs, the 17 above and these five. Its proof uses either a
-  divisor of the square of the forced divisor or the cofactor, which is the argument of
-  `ExactByCofactor.lean`.
+  (`MASTER_PROOF.md`, 12 September 2026), proves these five cases by hand (its "completion"
+  theorem) and gives the complete list of the pairs of a class and a prime shift at which its
+  criterion holds for the forced divisor: 22 pairs, the 17 above and these five, none beyond
+  `k = 325`. Its proof uses either a divisor of the square of the forced divisor or the
+  cofactor, which is the argument of `ExactByCofactor.lean`. Where the criterion fails, the
+  archive restricts the non-residue prime factors of a miss and says that the restriction is
+  only necessary. It gives misses with a non-residue factor at 31 on 361 (all of them
+  described, Theorem 5 of `MASTER_PROOF.md`) and at 71 on 169, 289 and 529 (33 primes below
+  `10⁷`).
+* Single shifts. CENTL's `K19-TWO-TARGET-FILTER.md` (15 August 2026) describes every miss of
+  both targets at 19; on the class 121 the misses are exactly the numbers with residue prime
+  factors only and `(p/19) = +1`. Its `STRONG-ES-Q11-EXACT-FILTER.md` (15 August 2026)
+  describes every Type II miss at 11: residue prime factors only, or one thin case that needs
+  `v_3 = 1` and no further residue factor outside `1 (mod 11)`. The thin case cannot occur on
+  the classes 169, 289 and 529, where 5 divides the tested number.
 * Lean. [cktang88/erdos-strauss-conjecture](https://github.com/cktang88/erdos-strauss-conjecture)
-  (11 to 13 December 2026; not read in full) proves in Lean an exact description of the
-  failures at the first denominator `(n + 11)/4` (`ESC/Eleven.lean`, `no_eleven_iff_factors`);
+  (11 to 13 December 2026; 22 notes, 9 reviews and `ESC/DualWindow.lean` read in full, out of
+  185 notes and 175 Lean files) proves in Lean an exact description of the failures at the
+  first denominator `(n + 11)/4` (`ESC/Eleven.lean`, `no_eleven_iff_factors`);
   for a hard prime `p ≡ 4 (mod 5)` without a solution of two kinds defined there, that every
   divisor of `(p + 11)/4` and of `(11 p + 1)/4` is a residue modulo 11 (`ESC/SmallK.lean`,
   `joint_five`); and a general criterion (`ESC/DualWindow.lean`: `Cover`, `direct_iff`,
@@ -179,7 +214,12 @@ them in Lean in the two forms above and prove that no other pair is exact.
   `p ≡ 9 (mod 40)` (`cover31`, `both31`). Where `Cover` holds, its `reciprocal_iff` is the Type
   I statement here, for primes. Its `research/reviews/DualWindow.md` lists the eleven shifts at
   which one divisor can serve both numbers `(p + t)/4` and `(p t + 1)/4`; it takes progressions
-  modulo four times that divisor, not the classes modulo 840.
+  modulo four times that divisor, not the classes modulo 840. Its `research/InverseCenter.md`
+  states the criterion on paper for a prime modulus and adds that, where it fails, "additional
+  factors can still rescue a particular miss"; it does not say at which pairs a miss with a
+  non-residue factor exists. Its `research/SmallK.md` describes on paper the misses of
+  `(11 p + 1)/4` with a non-residue factor (besides one 3 and primes `≡ 1 (mod 11)`: one prime
+  `≡ 2` and one `≡ 6`), with the primes 107881 and 534601, both `≡ 361 (mod 840)`.
 
 How the two forms are related. The two targets of CENTL, linsen69 and cktang88's direct test
 belong to the number `(p + k)/4`; the second of them is the Type II test here. The Type I
@@ -192,11 +232,17 @@ the classes is studied for other purposes by A. Ventas, arXiv:2610.41027 (not re
 
 What these files add. The statement for every integer `n` of the class and for the Type I and
 Type II tests separately; the composite shifts; and the failure at every other pair. The
-earlier lists show where a sufficient criterion applies; they do not prove that the rule fails
-elsewhere, except at single pairs such as 31 on 361. A search of CENTL, linsen69, cktang88,
-pasky, Husain's 50 branches, Casafranca, Anaxia, Arksine06, Hughes and Algorandius by keyword
-(1 January 2027) found no proof of that part. It was a keyword search and not a full reading,
-so nothing here is claimed as new.
+earlier lists show where a sufficient criterion applies. That the rule fails elsewhere was
+known at many single pairs, with actual primes: at 11 on 361 (cktang88), at 31 on 361 and at 71
+on three classes (linsen69), at the primes `c ≡ 7 (mod 8)` from 23 to 79 (Casafranca) and, on
+the class 1, at infinitely many prime shifts (Bebeshin, in the section above). No source read
+proves it at every other pair. Read in full for this (1 January 2027): both linsen69
+archives, Casafranca's note, Bebeshin's paper, the CENTL files cited here without the mark
+"not read in full", and 32 files of cktang88 on the fixed shifts. Searched by keyword only:
+the rest of CENTL and of cktang88, pasky, Husain's 50 branches, Anaxia, Arksine06, Hughes and
+Algorandius. Not read: the papers of Liu and Wang named above, two further notes of Bebeshin,
+and Newton's and Dahan's papers beyond the statements cited. So the complete list is not
+claimed as new. It is machine-checked here, for every shift and every class.
 
 Method. Type I: `N = g Q R` with the forced divisor `g`, a prime `Q ≡ -4 (mod e)` and a prime
 `R` with `16 g R ≡ -1 (mod e)`, in classes modulo `840 e` (`ClassConstructionI.lean`). `N²`
