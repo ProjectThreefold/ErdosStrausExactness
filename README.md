@@ -79,7 +79,9 @@ Earlier work. The notion of a complete modulus, the completeness of 3, 7 and 15,
 that only finitely many moduli are complete are in pasky/erdos-straus, `Z57_BFII.md`,
 Proposition 3.1, with a computation that finds no other complete modulus below 4000. The
 finiteness proof there compares `d₃(m) = m^{o(1)}` with `φ(f) = f^{1 - o(1)}` and gives no
-explicit bound. This file adds the explicit bound and the finite check. It completes that
+explicit bound. A. Husain's note `notes/nonsq-b.md` (Brief 68, 13 December 2026) also observes
+that at `j = 3, 7, 15` these classes are exactly the non-residue classes and that they are not at
+`j = 11` and `31`. This file adds the explicit bound and the finite check. It completes that
 proposition and is not a new direction.
 
 A computation (not formalized) shows that every other modulus `4 m - 1` with `m ≤ 60000` supplies
