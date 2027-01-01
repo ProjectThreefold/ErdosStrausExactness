@@ -34,10 +34,12 @@ full" were checked only at the statements cited.
   prime factor is `≡ 1, 2, 4, 8 (mod 15)`, and lists a second failing case with a prime factor
   `≡ 11 (mod 15)`. By `typeII_fifteen` the test passes in that second case.
 * Type I, `e = 7, 15`. Theorem 3.9 of T. Newton, "Divisor-Ratio Arithmetic and Cross-Shift
-  Constraints in the Erdős–Straus Problem", Zenodo (2026), doi:10.5281/zenodo.23760689 (not
-  read in full), stated for hard-class primes `p = 24t + 1` and for the single-divisor form of
-  the test; his Proposition 6.8 treats the shift-15 denominator `(p + 15)/4` for a subfamily of
-  primes.
+  Constraints in the Erdős–Straus Problem", Zenodo, 29 October 2026,
+  doi:10.5281/zenodo.23760689 (sections 2, 3.4, 5.1–5.4 and 6.1 read in full, the rest not),
+  stated for hard-class primes `p = 24t + 1` and for the single-divisor form of the test; his
+  Proposition 6.8 treats the shift-15 denominator `(p + 15)/4` for primes `p = 24t + 1` with `t`
+  prime and `t ≡ 2 (mod 5)`. His Lemma 6.2 states the shifts 3 and 7 for both targets of
+  `(p + c)/4` and every prime `p = 24t + 1`.
 * A. Husain's Lean project
   [erdos-straus-lean](https://github.com/Adeel-19U/erdos-straus-lean) proves, in its own
   formulation (`optimality/Xi5/NonSqB.lean`, 13 December 2026), that at the residues 3, 7 and 15
@@ -143,6 +145,20 @@ are not a new direction.
   with a non-residue prime factor.
 * Casafranca's note, §4: for the primes `c ≥ 23` with `c ≡ 7 (mod 8)` the analogue of the rule
   fails, checked for `c ≤ 79` with prime counterexamples.
+* Newton (above; 29 October 2026), after his Theorem 3.12: the Type I number `(11 p + 1)/4` of
+  `p = 241` is `3 · 13 · 17`, with 13 and 17 non-residues modulo 11, and `(19 p + 1)/4` of
+  `p = 409` is `29 · 67`, both non-residues modulo 19; neither passes the test (checked here in
+  the two-divisor form). Both primes are `≡ 1 (mod 24)` and outside Mordell's classes. His
+  Theorem 5.4: for primes `p ≡ 1 (mod 24)` and a prime shift `q`, `(q − 1)/2` non-residue prime
+  factors of `(p + q)/4`, counted with multiplicity, force the Type II test.
+* hexagon:2612.00589v2, "Odd quadratic characters explain almost all failures of a prescribed
+  Erdős–Straus denominator" (10 December 2026; its statements read on KokunoYumeto's page
+  WB-0153, not the proofs; that page credits the paper to GPT-6 Astra and says no human has
+  checked it): for every fixed shift `c ≡ 3 (mod 4)` the primes `p ≡ 1 (mod 24)` with no
+  solution at the first denominator `(p + c)/4` number `≍ X (log X)^(-3/2)`, and all but
+  `O(X/(log X)^(7/4-ε))` of them fail because every prime factor of `(p + c)/4` lies in the
+  kernel of one odd quadratic character modulo `c`. So a character rule holds at every fixed
+  shift for almost all primes; the theorems here concern the rule for every `n`.
 * A. Bebeshin, "Prescribed patterns at the first quadratic nonresidue shifts in the
   Erdős–Straus equation", Zenodo, 28 November 2026, doi:10.5281/zenodo.24618671. For a prime
   `p ≡ 1 (mod 840)` take the shifts `s ≡ 3 (mod 4)` that are non-residues modulo `p`, in
@@ -156,10 +172,13 @@ are not a new direction.
 * cktang88, `research/Adaptive.md` (11 December 2026; on paper, after Bebeshin): for every `K`
   and for arbitrarily large primes `q ≡ 3 (mod 4)` there are infinitely many primes
   `p ≡ 1 (mod 840)` with least non-residue `q` that miss at `q, 5q, …, (4K − 3)q`, their first
-  `K` non-residue shifts. Liu Lijia, doi:10.5281/zenodo.25677213 (27 December 2026; abstract
-  only, not read in full), announces that any fixed number of the first such shifts can fail
-  together. B. Wang, doi:10.5281/zenodo.24690867 (30 November 2026; abstract only, not read in
-  full), counts the primes that fail at prescribed prime-power shifts.
+  `K` non-residue shifts. Liu Lijia, "Local Certificates, Prime Powers, and Norm Obstructions
+  for the Erdős–Straus Equation", doi:10.5281/zenodo.25677213 (27 December 2026; §§2, 3.5, 3.6
+  and 8.2 read, the rest not), Theorem 3.3: for all `k` and `M` there are `≫ X/(log X)^(k+1)`
+  primes `p ≡ 1 (mod lcm(8, M))` in `(X/2, X]` that fail at their first `k` offsets free of the
+  quadratic obstruction. Baohua Wang, "First failures at prescribed prime-power shifts in the
+  Erdős–Straus equation", doi:10.5281/zenodo.24690867 (30 November 2026; its description read,
+  its text not reached), counts the primes that fail at prescribed prime-power shifts.
 * Husain's `notes/half-sieve.md` (Brief 57, on the `research-notes` branch of
   erdos-straus-lean) reports a computation over all hard primes up to `10⁸`: the conditions
   "every prime factor is a residue" and "no witness" coincide exactly at `e = 3, 7, 15` and
@@ -240,7 +259,12 @@ them in Lean in the two forms above and prove that no other pair is exact.
   factors only and `(p/19) = +1`. Its `STRONG-ES-Q11-EXACT-FILTER.md` (15 August 2026)
   describes every Type II miss at 11: residue prime factors only, or one thin case that needs
   `v_3 = 1` and no further residue factor outside `1 (mod 11)`. The thin case cannot occur on
-  the classes 169, 289 and 529, where 5 divides the tested number.
+  the classes 169, 289 and 529, where 5 divides the tested number. Newton's Theorem 6.4
+  (29 October 2026) describes exactly, for both targets, when the shifts 3, 7, 11 and 23 all
+  fail at a prime `p = 24t + 1`: at 11 and 23 a failure allows, besides residue prime factors
+  only, one prime factor in a fixed pair of non-residue classes (`{2, 6}` modulo 11, `{5, 14}`
+  modulo 23) or one in each, all other prime factors being `≡ 1`; at 23 only the residue
+  condition remains when `t` is odd.
 * Lean. [cktang88/erdos-strauss-conjecture](https://github.com/cktang88/erdos-strauss-conjecture)
   (11 to 13 December 2026; 22 notes, 9 reviews and `ESC/DualWindow.lean` read in full, out of
   185 notes and 175 Lean files) proves in Lean an exact description of the failures at the
@@ -291,9 +315,10 @@ Algorandius. The repositories cited by cktang88 that had not been opened were op
 1 January 2027: the files of Wang, tlliuca and Di Vito cited above, Q. Liu's note on prime
 squares ([straysheep1228/erdos-straus-prime-squares](https://github.com/straysheep1228/erdos-straus-prime-squares))
 and KokunoYumeto's entry "THETA" were read, the rest searched by keyword; none states these
-lists or a failure at every other pair. Not read: the Zenodo papers of Liu Lijia and B. Wang
-named above, two further notes of Bebeshin,
-and Newton's paper beyond the statements cited. Both papers of Dahan were read in full
+lists or a failure at every other pair. Newton's, Liu Lijia's and Baohua Wang's papers and the
+Hexagon preprint 2612.00589 were read on 1 January 2027 as far as marked above; none states
+these lists or a failure at every other pair. Not read: two further notes of Bebeshin and the
+rest of those papers. Both papers of Dahan were read in full
 (1 January 2027); neither states the class-by-class lists. So the complete list is not
 claimed as new. It is machine-checked here, for every shift and every class.
 
