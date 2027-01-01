@@ -13,7 +13,8 @@ Tools for the divisor test on a number `s * P₁ ⋯ P_k` with primes `P_i`.
   evaluation on explicit numbers (`not_passes_of_leavesB`).
 * `leavesZ` is the version with integers in place of the primes: if `P_i ≡ a_i (mod e)`, the
   condition may be checked on the integers `a_i` (`not_passes_of_leavesZ`).
-* `primeB p b` is trial division below `b`, with `p < b * b` (`prime_of_primeB`).
+* `primeB p b` is trial division below `b`, with `p < b * b` (`prime_of_primeB`). One bound `b`
+  serves a whole list of primes, small ones included (`forall_prime_of_all`).
 -/
 
 namespace ErdosStrausExactness
@@ -89,9 +90,10 @@ theorem not_passes_of_leavesB {e s : ℕ} {Ps : List ℕ} (hs : 0 < s) (hP : ∀
   exact of_decide_eq_true (allBelow_spec _ _ (allBelow_spec _ _ h d1 h1) d2 h2)
     (Nat.mod_eq_zero_of_dvd hd) xy hxy (Nat.mod_eq_zero_of_dvd hdvd)
 
-/-- Trial division: `2 ≤ p < b * b` and no `m` with `2 ≤ m < b` divides `p`. -/
+/-- Trial division: `2 ≤ p < b * b` and no `m` with `2 ≤ m < b` and `m < p` divides `p`. -/
 def primeB (p b : ℕ) : Bool :=
-  decide (2 ≤ p) && decide (p < b * b) && allBelow (fun m => decide (m < 2 ∨ p % m ≠ 0)) b
+  decide (2 ≤ p) && decide (p < b * b) &&
+    allBelow (fun m => decide (m < 2 ∨ p ≤ m ∨ p % m ≠ 0)) b
 
 theorem prime_of_primeB {p b : ℕ} (h : primeB p b = true) : p.Prime := by
   unfold primeB at h
@@ -109,8 +111,11 @@ theorem prime_of_primeB {p b : ℕ} (h : primeB p b = true) : p.Prime := by
     have hge' : b ≤ m := Nat.le_of_not_lt hge
     have hbb : b * b ≤ m * m := Nat.mul_le_mul hge' hge'
     exact Nat.lt_irrefl p (Nat.lt_of_lt_of_le hb' (Nat.le_trans hbb hmm))
-  rcases of_decide_eq_true (allBelow_spec _ _ hall m hmb) with h' | h'
+  rcases of_decide_eq_true (allBelow_spec _ _ hall m hmb) with h' | h' | h'
   · omega
+  · have h2m : 2 * m ≤ m * m := Nat.mul_le_mul hm2 (Nat.le_refl m)
+    have h3 : 2 * m ≤ m := Nat.le_trans h2m (Nat.le_trans hmm h')
+    omega
   · exact h' (Nat.mod_eq_zero_of_dvd hdvd)
 
 theorem forall_prime_of_all {Ps : List ℕ} {b : ℕ} (h : (Ps.all fun P => primeB P b) = true) :
@@ -192,8 +197,10 @@ theorem not_passes_of_leavesZ {e s : ℕ} {Ps : List ℕ} {as : List ℤ} (hP : 
 
 /-! ## Checks on explicit numbers -/
 
--- `1000003` is prime, by trial division below `1001`.
+-- `1000003` is prime, by trial division below `1001`; the same bound serves the prime `3`.
 example : Nat.Prime 1000003 := prime_of_primeB (b := 1001) (by decide +kernel)
+
+example : ∀ P ∈ [3, 1000003], P.Prime := forall_prime_of_all (b := 1001) (by decide +kernel)
 
 -- The Type II witness at `e = 11` of `OnlyExactShifts.lean`: `(2641 + 11)/4 = 3 * 13 * 17`
 -- fails the test, and its square passes it through `u = 3 ^ 2 * 17 = 153`, `v = 1`.
