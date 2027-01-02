@@ -16,9 +16,9 @@ jobs:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
       repository: ProjectThreefold/ErdosStrausExactness
-      commit: 8ad0f28c32c5b734641351cf434f80425607923b
+      commit: e2f4e7d1ae86f0933c7782c1fcda11af3ceb7222
       pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
-      request_id: pf8ad0f28c32
+      request_id: pfe2f4e7d1ae
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
