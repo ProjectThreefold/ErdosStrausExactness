@@ -2,7 +2,7 @@ name = "ErdosStrausExactness"
 version = "0.1.0"
 defaultTargets = ["ErdosStrausExactness", "OnlyExactShifts", "CompleteModuli", "ExactByClass", "JacobiNecessary",
   "DivisorPairs", "ExactByCofactor", "ClassWitnesses", "ClassConstructionI", "ClassByClassI",
-  "ClassConstructionII", "ClassByClassII", "Challenge", "Solution"]
+  "ClassConstructionII", "ClassByClassII", "Challenge", "Solution", "PrintChallenge", "PrintSolution"]
 
 [[require]]
 name = "mathlib"
@@ -50,3 +50,9 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
+
+[[lean_lib]]
+name = "PrintChallenge"
+
+[[lean_lib]]
+name = "PrintSolution"
