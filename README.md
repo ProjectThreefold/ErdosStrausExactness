@@ -10,8 +10,8 @@ Prior work. These statements were known before this repository, mostly for hard 
 Lean proofs of several of them exist, earlier or independent (the shift 7 by Anaxia, the shifts 3
 and 7 by Hughes, the sufficient direction at 3, 7 and 15 for primes by Hanyu Wang and, as divisor
 predicates, by Arksine06, the first denominator at 3 by
-tlliuca and by Di Vito, the first denominators at 3, 7 and 15 by cktang88, below). The
-repository proves both directions of
+tlliuca and by Di Vito, the first denominators at 3, 7 and 15 by cktang88 and by Nano-AI,
+below). The repository proves both directions of
 all six cases in one form, for every `n` in Mordell's classes. Sources marked "not read in
 full" were checked only at the statements cited.
 
@@ -61,6 +61,15 @@ full" were checked only at the statements cited.
   `ESC/SmallK.lean` (`exceptional`) proves for a hard prime `p` with no solution of that
   project's unit-quotient kind that no prime factor `q` of `(3 p + 1)/4`, `(7 p + 1)/4` or
   `(15 p + 1)/4` has `(q/p) = -1`. These Lean proofs are earlier than the ones here.
+* [Nano-AI/erdos-straus](https://github.com/Nano-AI/erdos-straus) (14 December 2026;
+  `SevenFifteen.lean` read in full, `ErdosStraus.lean` at the statement cited) proves in Lean,
+  for a prime `p`, when a solution with the first denominator `x = (p + e)/4` exists (both
+  targets together): at 3, for `p ≡ 1 (mod 3)`, exactly when `x` has a divisor `≡ 2 (mod 3)`
+  (`first_slice_iff`); at 7, for `p ≡ 1 (mod 8)`, exactly when `x` has a prime factor that is a
+  non-residue modulo 7 (`second_slice_iff`); at 15 exactly when the prime factors of `x` are not
+  all in `{1, 2, 4, 8}` and not all in `{1, 4, 7, 13}` modulo 15, which for `p ≡ 1 (mod 8)` means
+  a prime factor in `{7, 11, 13, 14}` (`fourth_slice_iff`, `fourth_slice_even_iff`). These Lean
+  proofs are later than cktang88's and earlier than the ones here.
 * Hanyu Wang,
   [whyqwqwhy/erdos-straus-mathkg-swarm](https://github.com/whyqwqwhy/erdos-straus-mathkg-swarm)
   (one commit, 29 November 2026; not read in full: the Lean statements cited, not their proofs),
@@ -162,6 +171,9 @@ are not a new direction.
   the two-divisor form). Both primes are `≡ 1 (mod 24)` and outside Mordell's classes. His
   Theorem 5.4: for primes `p ≡ 1 (mod 24)` and a prime shift `q`, `(q − 1)/2` non-residue prime
   factors of `(p + q)/4`, counted with multiplicity, force the Type II test.
+* Nano-AI (above), `ErdosStraus.lean`, `no_shift_eleven_1201` (14 December 2026): for the prime
+  `1201 ≡ 361 (mod 840)` no solution has the first denominator `303 = (1201 + 11)/4 = 3 · 101`,
+  although its prime factor 101 is a non-residue modulo 11 (the failure is checked in Lean).
 * hexagon:2612.00589v2, "Odd quadratic characters explain almost all failures of a prescribed
   Erdős–Straus denominator" (10 December 2026; its statements read on KokunoYumeto's page
   WB-0153, not the proofs; that page credits the paper to GPT-6 Astra and says no human has
@@ -309,6 +321,16 @@ them in Lean in the two forms above and prove that no other pair is exact.
   in Type II only when `(p/11) = +1`. Its other locks (at 23, 31, 35, 39, 47 and 63, and of Type I
   at larger shifts) assume divisors such as 12, 20, 72 or powers of 2 and 3, which no class
   modulo 840 forces.
+  Nano-AI (above; 14 December 2026), `ShiftEleven.lean` (read in full), `third_slice_iff`:
+  for primes `p ≡ 1 (mod 12)` and `x = (p + 11)/4 = 3 m`, a solution with this first
+  denominator exists exactly when some divisor of `m` is a non-residue modulo 11 and some
+  divisor of `m` is outside `{1, 2, 6}` modulo 11. On the classes 169, 289 and 529, where 5
+  divides `m`, the second condition holds, so this is the rule at 11 on those classes for both
+  targets together, for primes. Its `ShiftThirtyOne.lean` (read in full) and `ThreeFactors.lean`
+  (at the statements) describe the failures at 31 for primes `p ≡ 1 (mod 16)` and
+  `p ≡ 1 (mod 8)` through the residues modulo 31 of the divisors or prime factors of
+  `(p + 31)/16` and `(p + 31)/8`: two fifth-power classes, and in the second case seven further
+  profiles (`shift_thirty_one_iff`, `no_even_shift_thirty_one_iff`).
 
 How the two forms are related. The two targets of CENTL, linsen69 and cktang88's direct test
 belong to the number `(p + k)/4`; the second of them is the Type II test here. The Type I
@@ -322,7 +344,8 @@ the classes is studied for other purposes by A. Ventas, arXiv:2610.41027 (not re
 What these files add. The statement for every integer `n` of the class and for the Type I and
 Type II tests separately; the composite shifts; and the failure at every other pair. The
 earlier lists show where a sufficient criterion applies. That the rule fails elsewhere was
-known at many single pairs, with actual primes: at 11 on 361 (cktang88), at 31 on 361 and at 71
+known at many single pairs, with actual primes: at 11 on 361 (cktang88; in Lean at the prime
+1201 by Nano-AI's `no_shift_eleven_1201`), at 31 on 361 and at 71
 on three classes (linsen69), at the primes `c ≡ 7 (mod 8)` from 23 to 79 (Casafranca) and, on
 the class 1, at infinitely many prime shifts (Bebeshin, in the section above). No source read
 proves it at every other pair. Read in full for this (1 January 2027): both linsen69
@@ -341,7 +364,9 @@ read in full (1 January 2027); it states neither. Read at their abstracts only: 
 support (doi:10.5281/zenodo.24618560) and Kastoris's two notes (doi:10.5281/zenodo.24695010,
 doi:10.5281/zenodo.24733276); no abstract states these lists or a failure at every other pair.
 Not read: the rest of those papers. Both papers of Dahan were read in full
-(1 January 2027); neither states the class-by-class lists. So the complete list is not
+(1 January 2027); neither states the class-by-class lists. Nano-AI/erdos-straus (14 December
+2026) was opened on 1 January 2027: the files cited above were read as marked and the rest
+searched by keyword; none states these lists or a failure at every other pair. So the complete list is not
 claimed as new. It is machine-checked here, for every shift and every class.
 
 Method. Type I: `N = g Q R` with the forced divisor `g`, a prime `Q ≡ -4 (mod e)` and a prime
@@ -399,6 +424,11 @@ these moduli, and stated without an explicit bound for the family used here.
 * A. Husain's note `notes/nonsq-b.md` (Brief 68, 13 December 2026) observes that at
   `j = 3, 7, 15` these classes are exactly the non-residue classes and that they are not at
   `j = 11` and `31`.
+* Nano-AI (above), `SplitClasses.lean` (14 December 2026; at the statements cited) proves in
+  Lean that these classes modulo `4 t - 1` are the residues `p` with `4 t - 1 | p C + A` for
+  some `t = A C D` (`divisor_iff_typeII_class`, `split_iff_witness`), and that such a residue
+  has Jacobi symbol `-1` modulo `4 t - 1` (`split_class_symbol`). This is the content of
+  `supplied_jacobi` here, proved earlier; it does not address completeness.
 
 At a modulus `4 m - 1` the Jacobi-negative classes of the first two families are among the
 supplied classes, so those classifications do not imply this one. This file adds the explicit bound and the finite check for
