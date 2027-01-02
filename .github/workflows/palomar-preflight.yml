@@ -1,0 +1,24 @@
+name: Palomar preflight
+
+# Runs Palomar's own mechanical verifier against the submission commit on the
+# palomar branch, as the Palomar agent protocol asks before an HTTPS submission.
+# Advisory only; it lives on a side branch and is not part of the submitted commit.
+on:
+  push:
+    branches: [palomar-preflight]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ProjectThreefold/ErdosStrausExactness
+      commit: 8ad0f28c32c5b734641351cf434f80425607923b
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: pf8ad0f28c32
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
