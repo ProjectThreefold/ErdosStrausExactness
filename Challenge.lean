@@ -14,9 +14,11 @@ with `u * v ∣ N` and `e ∣ u + v`. For `n` in one of Mordell's six residue cl
 `(e n + 1)/4` gives one in which `n` divides one denominator (Type I).
 
 The *Jacobi rule* for `N` is the existence of a prime factor `q` of `N` with Jacobi symbol
-`J(q | e) = -1`. A number that passes the test satisfies it; the statements below say when the
-converse holds. Division and subtraction are on natural numbers: `(n + e)/4` and `(e n + 1)/4`
-are integers when `e ≡ 3 (mod 4)` and `n ≡ 1 (mod 4)`, and `4 m - 1 ≥ 3` when `m ≥ 1`.
+`J(q | e) = -1`. A number prime to `e` that passes the test satisfies it. The number `(e n + 1)/4`
+is always prime to `e`, and `(n + e)/4` is prime to `e` exactly when `n` is, which holds on the
+six classes for `e = 3, 7, 15`. The statements below say when the converse holds. Division and
+subtraction are on natural numbers: `(n + e)/4` and `(e n + 1)/4` are integers when
+`e ≡ 3 (mod 4)` and `n ≡ 1 (mod 4)`, and `4 m - 1 ≥ 3` when `m ≥ 1`.
 
 1. The rule decides the test for every `n` in the six classes exactly when `e` is 3, 7 or 15,
    for `(n + e)/4` and for `(e n + 1)/4`.
