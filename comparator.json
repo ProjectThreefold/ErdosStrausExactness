@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ErdosStrausExactness.exact_shifts_type_ii",
+    "ErdosStrausExactness.exact_shifts_type_i",
+    "ErdosStrausExactness.exact_pairs_type_ii",
+    "ErdosStrausExactness.exact_pairs_type_i",
+    "ErdosStrausExactness.complete_moduli"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

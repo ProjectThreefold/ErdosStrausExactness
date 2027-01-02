@@ -1,0 +1,193 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exactness of the Erdős–Straus divisor test at fixed shifts"
+  description: >-
+    Lean 4 proofs about the divisor test for (n + e)/4 (Type II) and (e n + 1)/4 (Type I), for n
+    in Mordell's six residue classes modulo 840 and a shift e ≡ 3 (mod 4): the test asks for
+    u, v ≥ 1 with uv dividing the number and e dividing u + v. At e = 3, 7 and 15 it passes exactly
+    when the number has a prime factor with Jacobi symbol −1 modulo e, in both types, and no other
+    shift has this property on the six classes together. Class by class, the rule is exact at
+    exactly 23 pairs of a shift and a class for (n + e)/4 (for n prime to e) and 28 pairs for
+    (e n + 1)/4. Among the moduli 4m − 1, only 3, 7 and 15 supply every residue with Jacobi symbol
+    −1 through the Type II classes of Bloom and Elsholtz. These results complete earlier work, most
+    of it stated for hard primes; the repository README lists the sources and what was read of each.
+  authors:
+    - "Leon DeNardo"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Leon DeNardo"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D68"]
+
+sources:
+  - title: "Composite witness sieves, Kneser–Plancherel containers, and the exponent 5/7 for the Erdős–Straus conjecture"
+    authors:
+      - "Benjamin Dahan"
+    id: "arXiv:2611.08717"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2611.08717"
+    relationship: "adapts"
+    note: >-
+      Theorem 2.9(b) states the Type II tests at 3 and 7 as exact for primes n ≡ 1 (mod 24), for
+      both targets of (n + c)/4. This repository proves the Type II and Type I statements at 3, 7
+      and 15 for every n in Mordell's classes. The author was told of these results and of the
+      Lean proof by email in December 2026; no reply yet.
+    author_endorsement: "no-response"
+  - title: "CENTL research notes on the Erdős–Straus conjecture"
+    authors:
+      - "chasebryan"
+    type: "web post"
+    location: "https://github.com/chasebryan/centl (research/erdos-straus)"
+    relationship: "adapts"
+    note: >-
+      FAB-HARD-FIRST-FILTERS.md, STRONG-ES-Q7-EXACT-FILTER.md and STRONG-ES-Q3-Q7-SIEVE.md
+      (14–15 August 2026) state the shifts 3 and 7 as exact filters for hard primes and list exact
+      pairs of shift and class in sufficient form. A correction to another CENTL note
+      (K15-TWO-TARGET-FILTER.md) was posted as issue #374 of the CENTL repository on 31 December
+      2026; it does not mention this formalization.
+    author_endorsement: "not-contacted"
+  - title: "Egyptian fractions"
+    authors:
+      - "Thomas F. Bloom"
+      - "Christian Elsholtz"
+    id: "arXiv:2210.04496"
+    type: "article"
+    location: "Nieuw Archief voor Wiskunde (5) 23 (2022), no. 4, 237–245; https://arxiv.org/abs/2210.04496"
+    relationship: "background"
+    note: >-
+      The Type II classes n ≡ −a/c (mod 4acd − 1) used in the complete-moduli theorem. The
+      erdosproblems.com address was told of this repository by email on 1 January 2027; no reply
+      yet.
+    author_endorsement: "other"
+  - title: "pasky/erdos-straus, Z57_BFII.md, Proposition 3.1"
+    type: "web post"
+    location: "https://github.com/pasky/erdos-straus"
+    relationship: "adapts"
+    note: >-
+      Defines complete moduli, shows 3, 7 and 15 are complete and that only finitely many are, and
+      finds no other below 4000; this repository proves that no other modulus is complete, with an
+      explicit bound and a checked table.
+  - title: "Erdős Problem #242"
+    type: "web post"
+    location: "https://www.erdosproblems.com/242"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/anaxia-research/ErdosProblem1"
+    relationship: "independent"
+    note: "Earlier Lean proof (16 November 2026) of the complete description of the first denominator (p + 7)/4 for primes p ≡ 1 (mod 4)."
+  - id: "https://github.com/whyqwqwhy/erdos-straus-mathkg-swarm"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proofs (Hanyu Wang, 29 November 2026), for primes, of the sufficient direction
+      at 3 (p ≡ 1 mod 24), at 7, and at 15 (p ≡ 1 mod 48).
+  - id: "https://github.com/tlliuca/erdos-straus-lean"
+    relationship: "independent"
+    note: "Earlier Lean proof (29 November 2026) of both directions at the first denominator (n + 3)/4 when n(n + 3)/4 ≡ 1 (mod 3)."
+  - id: "https://github.com/DiVitoTommaso/egyptian-fractions-depth"
+    relationship: "independent"
+    note: "Earlier Lean proof (10 December 2026) at the first denominator (p + 3)/4 for primes p ≡ 1 (mod 4)."
+  - id: "https://github.com/cktang88/erdos-strauss-conjecture"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proofs (11–12 December 2026) of exact tests for a solution with the first
+      denominator (n + 3)/4 or (n + 7)/4, and (n + 15)/4 for n in Mordell's classes.
+  - id: "https://github.com/Adeel-19U/erdos-straus-lean"
+    relationship: "independent"
+    note: >-
+      A. Husain's Lean proof (13 December 2026), in its own formulation, that at the residues 3, 7
+      and 15 and their inverses a prime factor in the non-residue classes gives a solution by
+      itself.
+  - id: "https://github.com/Nano-AI/erdos-straus"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proofs (14 December 2026) of exact tests for a solution with the first
+      denominator (p + 3)/4, (p + 7)/4 or (p + 15)/4 for primes, both targets together; a
+      classification at 11 and 31; and the Jacobi symbol −1 of the Bloom–Elsholtz classes.
+  - id: "https://github.com/Arksine06/erdos-straus-lean"
+    relationship: "independent"
+    note: >-
+      Lean proofs (29 December 2026), as divisor predicates, of the sufficient direction at the
+      first denominators (p + 3)/4, (p + 7)/4 and (p + 15)/4 (p ≡ 1 mod 8 at 7 and 15).
+  - id: "https://github.com/mathdiscoveries/erdos-straus-type-ii"
+    relationship: "independent"
+    note: >-
+      Independent Lean proofs (31 December 2026) of the Type II statements at 3, for primes
+      p ≡ 1 (mod 4), and at 7, for primes p ≡ 1 (mod 24).
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/242.lean"
+    relationship: "other"
+    note: "The Formal Conjectures statement of Erdős Problem 242."
+  - id: "https://github.com/ProjectThreefold/ErdosStrausMordell"
+    relationship: "other"
+    note: "A companion formalization, by the same author, of Mordell's congruence result."
+
+status:
+  scope: >-
+    Proves the five advertised statements in full. The Erdős–Straus conjecture itself is not
+    addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude app (Anthropic), agentic mode"
+      tool_setup: >-
+        The AI agent wrote the Lean code and the statements, built them on GitHub Actions and
+        checked the literature; the human directed the work and approved the statements and their
+        publication.
+      cost:
+        wall_time: "about a week of interactive sessions (25 December 2026 to 1 January 2027)"
+        spend_usd: "subscription-based"
+        hardware: "the agent's cloud workspace plus GitHub-hosted runners"
+  spend_usd: "subscription-based"
+  notes: >-
+    Finite cases are checked by kernel reduction (decide); witnesses for most shifts come from
+    Dirichlet's theorem in Mathlib. The CI build prints the axioms of the main theorems with
+    #print axioms; Comparator checks the five statements and their axioms at registration.
+
+fidelity:
+  divergences: >-
+    None known. The congruence n ≡ −a/c (mod 4acd − 1) is stated as 4m − 1 ∣ c r + a with m = acd.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statements were compared with the Lean development and checked adversarially against the
+    sources cited in the README. No external human review yet.
+
+alignment:
+  namespace: "ErdosStrausExactness"
+  statements:
+    - source: "Exact shifts, Type II"
+      lean: "ErdosStrausExactness.exact_shifts_type_ii"
+      module: "Challenge"
+      status: "proved"
+    - source: "Exact shifts, Type I"
+      lean: "ErdosStrausExactness.exact_shifts_type_i"
+      module: "Challenge"
+      status: "proved"
+    - source: "Exact pairs of shift and class, Type II (23 pairs)"
+      lean: "ErdosStrausExactness.exact_pairs_type_ii"
+      module: "Challenge"
+      status: "proved"
+    - source: "Exact pairs of shift and class, Type I (28 pairs)"
+      lean: "ErdosStrausExactness.exact_pairs_type_i"
+      module: "Challenge"
+      status: "proved"
+    - source: "Complete moduli: only 3, 7 and 15"
+      lean: "ErdosStrausExactness.complete_moduli"
+      module: "Challenge"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib; the Formal Conjectures project; the Palomar template; the earlier work listed in the
+  README.
